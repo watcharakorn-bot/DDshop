@@ -452,13 +452,86 @@ input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3
 #gate .gb{min-height:50px;border:0;border-radius:12px;background:#F2C14E;color:#1A1300;font:inherit;font-weight:600;cursor:pointer}#gate .gb:disabled{opacity:.6}
 #gate .gl{background:none;border:0;font:inherit;color:#C9D6EA;text-decoration:underline;min-height:44px;cursor:pointer}
 #gmsg{margin:12px 0 0;color:#FFB4B4;font-size:15px;max-width:340px;text-align:center;min-height:1.5em}
+#gpin{justify-items:center}#gpt{margin:0;font-size:18px;color:#fff;text-align:center}
+.gdots{display:flex;gap:18px;margin:6px 0 8px}.gdots i{width:18px;height:18px;border-radius:50%;border:2px solid #F2C14E}.gdots i.on{background:#F2C14E}
+.gdots.shake{animation:gshk .35s}@keyframes gshk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.gpad{display:grid;grid-template-columns:repeat(3,76px);gap:14px;justify-content:center}
+.gpad button{height:76px;border-radius:50%;border:2px solid #3A4A66;background:#0D1626;color:#fff;font:inherit;font-size:28px;cursor:pointer}
+.gpad button:active{background:#F2C14E;color:#1A1300}.gpad button.gk0{grid-column:2}.gpad button.gdel{font-size:22px;border-color:transparent;background:none}
+.gpad:has(button:disabled){opacity:.6}.glinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}
 body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden!important}body.locked>:not(#gate) *{visibility:hidden!important}
+:root[data-theme="dark"]{--bg:#030814;--card:#081226;--ink:#F4F8FF;--mute:#A9BBD6;--line:#24497F;--navy:#0B2545;--navy2:#163A6B;--gold:#FFD23F;--rub:#4DEB7E;--rub-bg:#0A2E1B;--palm:#FFA64D;--palm-bg:#35200A;--shop:#FF4D67;--shop-bg:#360D18;--pos:#4DEB7E;--neg:#FF5268;--warn:#FFC93C;--warn-bg:#2E2206;--payc:#FF8A4C;--pay-bg:#361706;--pend:#E27BFF;--pend-bg:#260B45;--on-acc:#030814;--acc:#4DA3FF;--acc-bg:#0C2650;--nb:#1E8BFF;
+--pc-cu-fg:#BFD9FF;--pc-cu-bg:#0C2650;--pc-cu-bd:#2F8DFF;--pc-sp-fg:#FFD3A8;--pc-sp-bg:#35200A;--pc-sp-bd:#FF9A3D;color-scheme:dark;background:#030814}
+/* แถวปุ่มใต้ชื่อ */
+.homebtns{display:flex;gap:8px;padding:0 16px;margin-bottom:12px}
+.homebtns>*{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 5px;border:1.5px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font-size:12.5px;line-height:1.3;text-decoration:none}
+.homebtns span{font-size:21px;line-height:1.1}
+[data-theme="dark"] .homebtns>*{border-color:#2F8DFF;background:linear-gradient(160deg,#0D2550,#060D1C 70%);box-shadow:0 0 9px rgba(30,139,255,.45)}
+[data-theme="dark"] .lemo{display:none}
+[data-theme="dark"] body{background:#030814}
+[data-theme="dark"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ linear-gradient(128deg,transparent 0 5%,rgba(30,120,255,.20) 5.2% 5.6%,transparent 6% 11%,rgba(30,120,255,.10) 11.2% 14%,transparent 14.4%) ,
+ linear-gradient(-52deg,transparent 0 5%,rgba(255,40,70,.34) 5.2% 5.7%,transparent 6.2% 8%,rgba(255,40,70,.12) 8.2% 10%,transparent 10.4%),
+ linear-gradient(52deg,transparent 0 4%,rgba(30,140,255,.42) 4.2% 4.7%,transparent 5.2% 7%,rgba(30,140,255,.13) 7.2% 9.5%,transparent 10%),
+ radial-gradient(90% 40% at 50% 0,#0A2352 0,transparent 100%),#030814}
+/* กรอบนีออน: ใช้ร่วมกันทุกการ์ด */
+[data-theme="dark"] :is(.searchbtn,.hero,.tile,.pendbox,.agebox,.reissbox,.card,.m,.lsum,.yhero,.crbox){border:1.5px solid var(--nb);border-radius:18px;
+ background:linear-gradient(105deg,color-mix(in srgb,var(--nb) 34%,#050B19) 0,#070F20 46%,#050B19 100%);
+ box-shadow:0 0 5px color-mix(in srgb,var(--nb) 70%,transparent),0 0 18px color-mix(in srgb,var(--nb) 50%,transparent),inset 0 0 18px color-mix(in srgb,var(--nb) 32%,transparent)}
+[data-theme="dark"] :is(.card,.m,.lsum){--nb:#2468B8;background:linear-gradient(160deg,#0A1932,#060D1C 60%);box-shadow:0 0 10px rgba(40,120,215,.5),inset 0 0 12px rgba(40,120,215,.14)}
+[data-theme="dark"] :is(.yh-grid>div,.hl>div){background:#081226;border-color:#24497F}
+[data-theme="dark"] .searchbtn{border-radius:22px;color:var(--mute)}
+[data-theme="dark"] .hero{padding:16px 16px 16px 88px;position:relative}
+[data-theme="dark"] .hero .v{color:#fff;text-shadow:0 0 16px rgba(77,163,255,.45)}
+[data-theme="dark"] .hero .go{color:#fff}
+[data-theme="dark"] :is(.pendbox,.agebox,.reissbox){position:relative;padding:14px 40px 14px 88px;min-height:78px;font-size:17.5px}
+[data-theme="dark"] .pendbox{--nb:#B44BFF;color:#EE9BFF}
+[data-theme="dark"] :is(.agebox,.agebox.hot){--nb:#FF4A2E;color:#FFB03A}
+[data-theme="dark"] .reissbox{--nb:#2FA8FF}
+[data-theme="dark"] :is(.pendbox,.agebox,.reissbox) small{color:#F1F5FF}
+[data-theme="dark"] .pendchips span{background:#100720;color:#F6E6FF;border-color:#A77BFF}
+/* ไอคอนในกรอบ */
+[data-theme="dark"] :is(.hero,.pendbox,.agebox,.reissbox)::before{position:absolute;left:14px;top:50%;translate:0 -50%;width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font-size:36px;line-height:1;background:rgba(2,6,16,.5);box-shadow:inset 0 0 12px color-mix(in srgb,var(--nb) 40%,transparent);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--nb) 70%,transparent))}
+[data-theme="dark"] .hero::before{content:"💰";top:50px}
+[data-theme="dark"] .agebox::before{content:"⏰"}[data-theme="dark"] .reissbox::before{content:"📄"}
+[data-theme="dark"] .pendbox::before{content:"";background:rgba(2,6,16,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D88BFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z'/%3E%3C/svg%3E") center/38px no-repeat}
+[data-theme="dark"] .hero::after{content:"";position:absolute;right:16px;top:20px;width:62px;height:62px;filter:drop-shadow(0 0 6px #1E8BFF);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%2323B5FF'%3E%3Cpath d='M4 34h7v11H4zM15 28h7v17h-7zM26 22h7v23h-7zM37 15h7v30h-7z'/%3E%3C/g%3E%3Cpath d='M3 25l12-9 7 4L40 5M31 4h10v10' fill='none' stroke='%2366D0FF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+/* ลูกศรขวา */
+[data-theme="dark"] :is(.pendbox,.agebox,.reissbox)::after,[data-theme="dark"] .tile::after{content:"";width:10px;height:10px;border:solid #CFE3FF;border-width:2.5px 2.5px 0 0;rotate:45deg;border-radius:1px}
+[data-theme="dark"] :is(.pendbox,.agebox,.reissbox)::after{position:absolute;right:18px;top:50%;translate:0 -50%}
+[data-theme="dark"] .tile{--nb:var(--acc);grid-template-columns:auto minmax(0,1fr) auto auto;padding:9px 18px 9px 14px}
+[data-theme="dark"] .tile.stocktile{--nb:#FFA64D;--acc:#FFA64D}[data-theme="dark"] .tile.stocktile .n{color:#fff}
+[data-theme="dark"] .tile-ic{background:rgba(2,6,16,.45);font-size:32px;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--nb) 60%,transparent))}
+[data-theme="dark"] .tile .n{text-shadow:0 0 12px color-mix(in srgb,var(--acc) 50%,transparent)}
+[data-theme="dark"] .fab{background:#FFD23F;color:#10131C;border:3px solid #fff;box-shadow:0 0 18px rgba(255,210,63,.6)}
+/* หน้าอื่น */
+[data-theme="dark"] .top{background:linear-gradient(180deg,#0A1D42,#050C1C);border-bottom:2px solid var(--acc);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 55%,transparent)}
+[data-theme="dark"] :is(.seg,.pstep button){background:#081226;border-color:#24497F}
+[data-theme="dark"] .seg button.on,[data-theme="dark"] .btn:not(.ghost,.danger){box-shadow:0 0 12px color-mix(in srgb,var(--acc) 55%,transparent)}
+[data-theme="dark"] :is(input,select){background:#040A17;border-color:#2B5796}
+[data-theme="dark"] .tabs{background:#050C1C;border-top:1.5px solid #1E5DB0;box-shadow:0 -2px 14px rgba(30,139,255,.3)}
+[data-theme="dark"] .tabs button.on{text-shadow:0 0 10px var(--acc)}
+[data-theme="dark"] .brand-sub{padding:2px 16px 10px}
+[data-theme="dark"] :is(.searchbtn,.pendbox,.agebox,.reissbox,.hero,.tile){margin-bottom:10px}
+[data-theme="dark"] :is(.pendbox,.agebox,.reissbox){padding:9px 34px 9px 80px;min-height:70px}
+[data-theme="dark"] .agebox small{font-size:12.4px}
+[data-theme="dark"] .pendchips{margin-top:5px}
+[data-theme="dark"] :is(.hero,.pendbox,.agebox,.reissbox)::before{left:12px;width:56px;height:56px}
+[data-theme="dark"] .hero{padding:10px 14px 10px 80px}[data-theme="dark"] .hero .v{margin:0 0 4px;font-size:38px}[data-theme="dark"] .hero .row2{margin-top:0}[data-theme="dark"] .hero .go{margin-top:5px}
+[data-theme="dark"] .hero::before{top:42px}
+[data-theme="dark"] .tile{padding:5px 18px 5px 12px}[data-theme="dark"] .tile-ic{width:46px;height:46px}
+[data-theme="dark"] .tile b{line-height:1.35}
+
+[data-theme="dark"] .brand{border-bottom-color:#F2C14E}
 </style>
 </head>
 <body class="locked">
 <section id="gate"><img src="icon-512.png" alt="DD Shop" width="512" height="512">
 <form id="gsetup" hidden><label>ลิงก์เว็บแอป (ลงท้ายด้วย /exec)<input id="gurl" type="url" autocomplete="off" placeholder="https://script.google.com/…/exec"></label><button class="gb">บันทึกลิงก์</button></form>
 <form id="glogin" hidden><input type="text" autocomplete="username" value="DD Shop" hidden><label>รหัสผ่าน<input id="gpw" type="password" autocomplete="current-password"></label><button class="gb" id="ggo">เข้าใช้งาน</button><button class="gl" type="button" id="gchg">เปลี่ยนลิงก์เว็บแอป</button></form>
+<form id="gpin" hidden><p id="gpt">ใส่ PIN 4 หลัก</p><div class="gdots" id="gdots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="gpad"><button type="button" data-k="1" aria-label="1">1</button><button type="button" data-k="2" aria-label="2">2</button><button type="button" data-k="3" aria-label="3">3</button><button type="button" data-k="4" aria-label="4">4</button><button type="button" data-k="5" aria-label="5">5</button><button type="button" data-k="6" aria-label="6">6</button><button type="button" data-k="7" aria-label="7">7</button><button type="button" data-k="8" aria-label="8">8</button><button type="button" data-k="9" aria-label="9">9</button><button type="button" data-k="0" class="gk0" aria-label="0">0</button><button type="button" data-k="del" class="gdel" aria-label="ลบ">⌫</button></div>
+<div class="glinks"><button class="gl" type="button" id="gusepw">ใช้รหัสผ่านแทน</button><button class="gl" type="button" id="gforget">ลืม PIN</button><button class="gl" type="button" id="gskip" hidden>ข้ามไปก่อน</button></div></form>
 <p id="gmsg" role="alert"></p><button class="gl" type="button" id="ginst" hidden>ติดตั้งแอปลงเครื่องนี้</button></section>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -530,7 +603,7 @@ const plain=o=>JSON.parse(JSON.stringify(o));
 const normName=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
 
 function applyTheme(t){try{if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;}catch(e){}}
-let THEME='auto';try{THEME=localStorage.getItem('farmledger-theme')||'auto';}catch(e){}
+let THEME='dark';try{if(localStorage.getItem('ddshop.theme')==='light')THEME='light';}catch(e){}
 applyTheme(THEME);
 const S={store:'loading',refs:null,bills:[],stock:[],stmts:[],sp:null,sq:'',sedit:null,settings:{plots:[],customers:[],suppliers:[]},view:{screen:'home',cat:null,tab:'add'},period:{mode:'m',ym:today().slice(0,7)},form:null,formTouched:false,edit:null,delArm:null,err:'',pick:{},ov:{cats:null,mode:'sum'},drill:[],q:'',qf:'all',qc:'',ret:null,setCat:null};
 
@@ -561,7 +634,7 @@ const newRid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toSt
 async function GSR(rid,fn,...a){
   const r=await gateApi({action:'call',fn,args:a,rid,token:GATE.token},GS_TIMEOUT(fn));
   if(r.ok)return r.result;
-  if(r.code==='AUTH'){gateLock('หมดเวลาใช้งาน ใส่รหัสผ่านอีกครั้ง');throw new Error('AUTH');}
+  if(r.code==='AUTH'){gateLock('หมดเวลาใช้งาน ปลดล็อกอีกครั้ง');throw new Error('AUTH');}
   if(r.code==='ACTION')throw new Error('OLDCODE');
   throw new Error(r.message||r.code||'ไม่ทราบสาเหตุ');
 }
@@ -772,7 +845,7 @@ window.addEventListener('online',()=>{if(S.store==='sheet')schedReload(100);});
 
 function sheetLink(gid,row){const m=S.sheetMeta;if(!m||!m.url)return '';return m.url+'#gid='+gid+(row?'&range=A'+row:'');}
 
-const APP_VERSION='2.0',APP_VDATE='26 ธ.ค. 69',CODE_VERSION='2.0';
+const APP_VERSION='2.2',APP_VDATE='27 ธ.ค. 69',CODE_VERSION='2.2';
 function verMismatch(){const m=S.sheetMeta;return !!(m&&String(m.version||'')!==CODE_VERSION);}
 function verWarnH(){if(!verMismatch())return '';const sv=(S.sheetMeta&&S.sheetMeta.version)||'เก่ากว่า '+CODE_VERSION;return `<div class="verwarn" role="alert">⚠️ โค้ด 2 ไฟล์คนละเวอร์ชัน — แอป v${APP_VERSION} แต่ Code.gs v${esc(sv)} (ต้องการ v${CODE_VERSION}) ให้วาง Code.gs ล่าสุดแล้ว Deploy เวอร์ชันใหม่ และอัปโหลดไฟล์แอปล่าสุดขึ้น GitHub ระหว่างนี้อย่าเพิ่งบันทึกข้อมูลจากแอป</div>`;}
 
@@ -915,17 +988,18 @@ function homeV(){
   const ym=today().slice(0,7),p={mode:'m',ym},vc=visCats();
   const all=totals(S.bills.filter(b=>inPeriod(b,p)&&vc.some(c=>c.id===b.cat)));
   const src=logoSrc();
-  const btns=`<div class="topbtns"><button class="icon" data-act="lockapp" aria-label="ล็อกแอป" title="ล็อกแอป">🔒</button><button class="icon themebtn" data-act="theme" aria-label="สลับโหมดสี">${THEME==='light'?'☀️':THEME==='dark'?'🌙':'🌗'}</button><button class="icon gear" data-act="settings" aria-label="ตั้งค่า">⚙</button>${S.sheetMeta?`<a class="icon sheetbtn" href="${esc(sheetLink(S.sheetMeta.itemGid,S.sheetMeta.itemLast))}" target="_blank" rel="noopener" aria-label="เปิด Google Sheet ที่รายการล่าสุด" title="เปิด Google Sheet">📊</a>`:''}</div>`;
-  let h=src?`<header class="brand"><img src="${esc(src)}" alt="โลโก้" class="logo">${btns}<button class="icon logoedit" data-act="brand" aria-label="แก้ไขโลโก้และชื่อ">✏️</button></header><div class="brand-sub"><h1>${esc(appName())}</h1><p class="sub">${storeNote()}</p></div>`
-    :`<header class="brand nologo"><div class="nl-t"><h1>${esc(appName())}</h1><p class="sub">${storeNote()}</p></div>${btns}<button class="icon logoedit" data-act="brand" aria-label="แก้ไขโลโก้และชื่อ">✏️</button></header><div style="height:14px"></div>`;
+  const hb=(act,ic,t,al)=>`<button data-act="${act}" aria-label="${al}"><span aria-hidden="true">${ic}</span>${t}</button>`;
+  const btns=`<nav class="homebtns" aria-label="เมนู">${hb('lockapp','🔒','ล็อก','ล็อกแอป')}${hb('theme',THEME==='light'?'☀️':'🌙',THEME==='light'?'สว่าง':'นีออน','สลับโหมดสี')}${hb('settings','⚙️','ตั้งค่า','ตั้งค่า')}${S.sheetMeta?`<a href="${esc(sheetLink(S.sheetMeta.itemGid,S.sheetMeta.itemLast))}" target="_blank" rel="noopener" aria-label="เปิด Google Sheet ที่รายการล่าสุด"><span aria-hidden="true">📊</span>ชีต</a>`:''}${hb('brand','✏️','โลโก้','แก้ไขโลโก้และชื่อ')}</nav>`;
+  let h=src?`<header class="brand"><img src="${esc(src)}" alt="โลโก้" class="logo"></header><div class="brand-sub"><h1>${esc(appName())}</h1><p class="sub">${storeNote()}</p></div>${btns}`
+    :`<header class="brand nologo"><div class="nl-t"><h1>${esc(appName())}</h1><p class="sub">${storeNote()}</p></div></header><div style="height:12px"></div>${btns}`;
   h+='<main class="pad">';
   h+=`<button class="searchbtn" data-act="search"><span aria-hidden="true">🔍</span> ค้นหาบิล ชื่อสินค้า ลูกค้า ร้าน…</button>`;
   const pc=allCats().map(c=>[c.id,S.bills.filter(b=>b.cat===c.id&&pendRows(b)>0).length]).filter(x=>x[1]>0);
   if(pc.length){const tot=pc.reduce((s,x)=>s+x[1],0);h+=`<button class="pendbox" data-act="gopend" data-cat="${esc(pc[0][0])}">🟣 มีบิลรอใส่ราคา ${tot} บิล<small>แตะเพื่อไปเติมราคา</small><span class="pendchips">${pc.map(([k,n])=>`<span>${catIcon(k)} ${esc(catName(k))} ${n}</span>`).join('')}</span></button>`;}
   const ag=agingBills();
-  if(ag.length){const a60=ag.filter(b=>ageDays(b)>60).length,sum=ag.reduce((s,b)=>s+dueOf(b),0);h+=`<button class="agebox${a60?' hot':''}" data-act="gocredit">⏰ เครดิตค้างเกิน 30 วัน ${ag.length} บิล<small>รวม ${fm(sum)} บาท${a60?` | เกิน 60 วัน ${a60} บิล`:''} แตะเพื่อดู</small></button>`;}
+  if(ag.length){const a60=ag.filter(b=>ageDays(b)>60).length,sum=ag.reduce((s,b)=>s+dueOf(b),0);h+=`<button class="agebox${a60?' hot':''}" data-act="gocredit"><span class="lemo">⏰ </span>เครดิตค้างเกิน 30 วัน ${ag.length} บิล<small>รวม ${fm(sum)} บาท${a60?` | เกิน 60 วัน ${a60} บิล`:''} <span style="white-space:nowrap">แตะเพื่อดู</span></small></button>`;}
   const rb=reissueBills();
-  if(rb.length){const ps=new Set(rb.map(b=>b.cat+'|'+b.type+'|'+pKey(b)));h+=`<button class="reissbox" data-act="goreiss" data-id="${esc(rb[0].id)}">📄 มี ${rb.length} บิล${rb.some(b=>reissueWhy(b)==='เติมราคาแล้ว')?'เติมราคาแล้ว':'ถูกแก้ไข'} ต้องออกใบแจ้งยอดใหม่<small>${[...new Set(rb.map(b=>b.party||'ไม่ระบุชื่อ'))].map(esc).join(', ')}${ps.size>1?` (${ps.size} ราย)`:''} · แตะเพื่อสร้างใบใหม่</small></button>`;}
+  if(rb.length){const ps=new Set(rb.map(b=>b.cat+'|'+b.type+'|'+pKey(b)));h+=`<button class="reissbox" data-act="goreiss" data-id="${esc(rb[0].id)}"><span class="lemo">📄 </span>มี ${rb.length} บิล${rb.some(b=>reissueWhy(b)==='เติมราคาแล้ว')?'เติมราคาแล้ว':'ถูกแก้ไข'} ต้องออกใบแจ้งยอดใหม่<small>${[...new Set(rb.map(b=>b.party||'ไม่ระบุชื่อ'))].map(esc).join(', ')}${ps.size>1?` (${ps.size} ราย)`:''} · แตะเพื่อสร้างใบใหม่</small></button>`;}
   h+=`<button class="hero" data-act="overview"><div class="l">กำไรรวมทุกหมวด ${ymLabel(ym)}</div><div class="v num ${all.net<0?'neg':''}">${fm(all.net)} <small>บาท</small></div><div class="row2"><span>รายรับ <b class="num pos">${fm(all.inc)}</b></span><span>รายจ่าย <b class="num neg">${fm(all.exp)}</b></span></div><span class="go">ดูภาพรวมทั้งหมด ›</span></button>`;
   h+=vc.map(c=>{const t=totals(billsIn(c.id,p));
     return `<button class="tile k-${c.color}" data-act="open" data-cat="${esc(c.id)}"><span class="tile-ic" aria-hidden="true">${esc(c.icon)}</span><span><b>${esc(c.name)}</b><span class="l">กำไรเดือนนี้</span></span><span class="n num ${t.net<0?'neg':''}">${fm(t.net)}</span></button>`;}).join('');
@@ -2178,7 +2252,7 @@ async function saveSp(){
 function syncForm(nb){if(S.form&&S.form.id===nb.id){S.form=plain(nb);S.formTouched=true;}}
 function setPeriodMode(m){const p=S.period;if(m==='c'&&p.mode!=='c'){const ym=p.mode==='y'?p.ym.slice(0,4)+'-01':p.ym;p.from=p.from||ym+'-01';p.to=p.to||(ym===today().slice(0,7)?today():ym+'-'+pad2(new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate()));}p.mode=m;S.pick={};}
 const ACT={
-  theme(){THEME=THEME==='auto'?'light':THEME==='light'?'dark':'auto';try{localStorage.setItem('farmledger-theme',THEME);}catch(e){}applyTheme(THEME);toast(THEME==='light'?'โหมดสว่าง':THEME==='dark'?'โหมดมืด':'โหมดอัตโนมัติ (ตามมือถือ)');},
+  theme(){THEME=THEME==='light'?'dark':'light';try{localStorage.setItem('ddshop.theme',THEME);}catch(e){}applyTheme(THEME);toast(THEME==='light'?'โหมดสว่าง':'โหมดนีออน');},
   home(){S.view={screen:'home',cat:null,tab:'add'};S.edit=null;S.ret=null;S.quick=false;},
   settings(){S.view={screen:'settings',cat:null,tab:'add'};S.edit=null;S.bnDraft=null;S.bnDirty=false;if(S.assets)S.assets.list().then(r=>{S.assetUsage=r.usage;if(S.view.screen==='settings'&&!S.edit)render();}).catch(()=>{});},
   brand(){ACT.settings();S.scrollTo='brandsec';},
@@ -2369,16 +2443,59 @@ async function gateApi(body,ms=40000){
   }finally{clearTimeout(tm);}
 }
 const GFAIL={WRONG:r=>`รหัสผ่านไม่ถูกต้อง เหลืออีก ${r.left} ครั้ง`,LOCKED:r=>`ใส่ผิดหลายครั้ง รอ ${r.minutes} นาทีแล้วลองใหม่`,NO_PASSWORD:()=>'ยังไม่ได้ตั้งรหัสผ่าน APP_PASSWORD ใน Apps Script',WEAK_PASSWORD:()=>'รหัสผ่านใน Apps Script สั้นเกินไป ต้องมีอย่างน้อย 8 ตัว',BUSY:()=>'ระบบกำลังบันทึกงานอื่น ลองใหม่อีกครั้ง'};
+const devGet=()=>{try{const d=JSON.parse(GS_.L.get('ddshop.dev')||'null');return d&&d.did&&d.dsec?d:null;}catch(e){return null;}};
+const PIN={mode:'',v:'',first:'',old:''};let usePw=false;
 function gateShow(msg,edit){
-  const s=!GATE.url||edit;document.body.classList.add('locked');$g('app').inert=true;$g('gate').hidden=false;
-  $g('gsetup').hidden=!s;$g('glogin').hidden=s;$g('gmsg').textContent=msg||'';$g('gpw').value='';
-  if(s)$g('gurl').value=GATE.url;else $g('gpw').focus();
+  const s=!GATE.url||edit,pin=!s&&!usePw&&!!devGet();document.body.classList.add('locked');$g('app').inert=true;$g('gate').hidden=false;
+  $g('gsetup').hidden=!s;$g('glogin').hidden=s||pin;$g('gpin').hidden=!pin;$g('gmsg').textContent=msg||'';$g('gpw').value='';
+  if(pin)pinMode('login');else if(s)$g('gurl').value=GATE.url;else $g('gpw').focus();
 }
+function pinMode(m){PIN.mode=m;PIN.v='';if(m==='set1')PIN.first='';const set=m!=='login';
+  $g('gpt').textContent=m==='login'?'ใส่ PIN 4 หลัก':m==='set1'?'ตั้ง PIN 4 หลักสำหรับเครื่องนี้':'ใส่ PIN เดิมอีกครั้งเพื่อยืนยัน';
+  $g('gusepw').hidden=$g('gforget').hidden=set;$g('gskip').hidden=!set;pinDots();}
+function pinDots(bad){const d=$g('gdots');[...d.children].forEach((x,i)=>x.classList.toggle('on',i<PIN.v.length));
+  if(bad){d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');if(navigator.vibrate)navigator.vibrate(150);}}
+function pinBusy(on){$g('gpin').querySelectorAll('.gpad button').forEach(b=>b.disabled=on);if(on)$g('gpt').textContent='กำลังตรวจ…';}
+const pinWeak=p=>/^(\d)\1{3}$/.test(p)||'0123456789'.includes(p)||'9876543210'.includes(p)||['1212','1122','2580','0852','1004','2000','1313','6969'].includes(p)||/^(19|20)\d\d$/.test(p);
+function gateGo(r){GATE.token=r.token;GS_.T.set('ddshop.token',r.token);GS_.T.set('ddshop.hid','');}
+const PGONE={fail:'ใส่ PIN ผิดครบ 5 ครั้ง',password:'มีการเปลี่ยนรหัสผ่านใน Apps Script',old:'ไม่ได้ใช้ PIN เกิน 90 วัน',none:'PIN ของเครื่องนี้ถูกยกเลิกแล้ว',bad:'ข้อมูล PIN ในเครื่องไม่ถูกต้อง'};
+async function pinDone(){const p=PIN.v;
+  if(PIN.mode==='set1'){PIN.first=p;pinMode('set2');$g('gmsg').textContent=pinWeak(p)?'PIN นี้เดาง่าย แนะนำกด "ข้ามไปก่อน" แล้วตั้งใหม่ภายหลัง หรือใส่ซ้ำเพื่อใช้ต่อ':'';return;}
+  if(PIN.mode==='set2'){
+    if(p!==PIN.first){pinMode('set1');pinDots(true);$g('gmsg').textContent='PIN 2 ครั้งไม่ตรงกัน ตั้งใหม่อีกครั้ง';return;}
+    pinBusy(true);$g('gmsg').textContent='';
+    try{const r=await gateApi({action:'pinset',token:GATE.token,pin:p,olddid:PIN.old});
+      if(r.ok){GS_.L.set('ddshop.dev',JSON.stringify({did:r.did,dsec:r.dsec}));PIN.old='';PIN.mode='';gateOpen();toast('ตั้ง PIN เครื่องนี้แล้ว');return;}
+      else if(r.code==='ACTION'||r.code==='AUTH'){PIN.mode='';gateOpen();toast('ต้องอัปเดต Code.gs เป็น v'+CODE_VERSION+' ก่อนจึงตั้ง PIN ได้');}
+      else{pinMode('set1');$g('gmsg').textContent=GFAIL[r.code]?GFAIL[r.code](r):'ตั้ง PIN ไม่สำเร็จ ลองใหม่ หรือกด "ข้ามไปก่อน"';}
+    }catch(err){pinMode('set1');$g('gmsg').textContent=errWhy(err);}
+    finally{pinBusy(false);if(PIN.mode)pinMode(PIN.mode);}
+    return;}
+  const d=devGet();if(!d){usePw=true;gateShow();return;}
+  pinBusy(true);$g('gmsg').textContent='';let left='';
+  try{const r=await gateApi({action:'pinlogin',did:d.did,dsec:d.dsec,pin:p});
+    if(r.ok){gateGo(r);PIN.mode='';gateOpen();return;}
+    if(r.code==='WRONG_PIN'){left=`PIN ไม่ถูกต้อง เหลืออีก ${r.left} ครั้ง`;}
+    else if(r.code==='PIN_GONE'){GS_.L.set('ddshop.dev','');PIN.old='';usePw=false;gateShow((PGONE[r.why]||PGONE.none)+' ใส่รหัสผ่านเพื่อเข้าใช้และตั้ง PIN ใหม่');return;}
+    else if(r.code==='AUTH'){usePw=true;gateShow('Code.gs ยังไม่ใช่ v'+CODE_VERSION+' ยังใช้ PIN ไม่ได้ ใช้รหัสผ่านไปก่อน');return;}
+    else left=GFAIL[r.code]?GFAIL[r.code](r):(r.message||'เข้าใช้งานไม่สำเร็จ');
+  }catch(err){left=errWhy(err);}
+  finally{pinBusy(false);}
+  pinMode('login');pinDots(true);$g('gmsg').textContent=left;
+}
+function pinKey(k){if(!PIN.mode||$g('gpin').hidden||$g('gpin').querySelector('.gpad button:disabled'))return;
+  if(k==='del')PIN.v=PIN.v.slice(0,-1);else if(PIN.v.length<4)PIN.v+=k;
+  pinDots();if(PIN.v.length===4)pinDone();}
+$g('gpin').querySelector('.gpad').onclick=e=>{const b=e.target.closest('button');if(b)pinKey(b.dataset.k);};
+document.addEventListener('keydown',e=>{if($g('gpin').hidden)return;if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('del');else return;e.preventDefault();});
+$g('gusepw').onclick=()=>{usePw=true;gateShow();};
+$g('gforget').onclick=()=>{const d=devGet();if(d)PIN.old=d.did;GS_.L.set('ddshop.dev','');usePw=false;gateShow('ใส่รหัสผ่าน แล้วตั้ง PIN ใหม่ของเครื่องนี้');};
+$g('gskip').onclick=()=>{PIN.mode='';$g('gmsg').textContent='';gateOpen();};
 function gateLock(msg){
   const t=GATE.token;GATE.token='';GS_.T.set('ddshop.token','');GS_.T.set('ddshop.hid','');gateShow(msg);
   if(t&&GATE.url&&!PENDING)gateApi({action:'logout',token:t}).catch(()=>{});
 }
-function gateOpen(){document.body.classList.remove('locked');$g('app').inert=false;$g('gate').hidden=true;init();}
+function gateOpen(){usePw=false;$g('gpin').hidden=true;document.body.classList.remove('locked');$g('app').inert=false;$g('gate').hidden=true;init();}
 $g('gsetup').onsubmit=e=>{e.preventDefault();const v=$g('gurl').value.trim().replace(/\/u\/\d+\//,'/');
   if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v)){$g('gmsg').textContent='ลิงก์ไม่ถูกต้อง ต้องขึ้นต้นด้วย https://script.google.com/macros/s/ และลงท้ายด้วย /exec';return;}
   GATE.url=v;GS_.L.set('ddshop.url',v);gateShow();};
@@ -2386,13 +2503,13 @@ $g('gchg').onclick=()=>gateShow('',true);
 $g('glogin').onsubmit=async e=>{e.preventDefault();const pw=$g('gpw').value,b=$g('ggo');if(!pw){$g('gmsg').textContent='ใส่รหัสผ่าน';return;}
   b.disabled=true;b.textContent='กำลังตรวจรหัส…';$g('gmsg').textContent='';
   try{const r=await gateApi({action:'login',password:pw});$g('gpw').value='';
-    if(r.ok){GATE.token=r.token;GS_.T.set('ddshop.token',r.token);GS_.T.set('ddshop.hid','');gateOpen();}
+    if(r.ok){gateGo(r);if(devGet())gateOpen();else{$g('glogin').hidden=true;$g('gpin').hidden=false;pinMode('set1');$g('gmsg').textContent='ครั้งต่อไปใส่แค่ PIN 4 หลัก (ตั้งเลขเดียวกันได้ทุกเครื่อง)';}}
     else $g('gmsg').textContent=GFAIL[r.code]?GFAIL[r.code](r):(r.message||'เข้าใช้งานไม่สำเร็จ');
   }catch(err){$g('gmsg').textContent=errWhy(err);}
   finally{b.disabled=false;b.textContent='เข้าใช้งาน';}};
 document.addEventListener('visibilitychange',()=>{if(!GATE.token)return;
   if(document.visibilityState==='hidden')GS_.T.set('ddshop.hid',String(Date.now()));
-  else if(gateAway())gateLock('ไม่ได้ใช้งานเกิน 15 นาที ใส่รหัสผ่านอีกครั้ง');
+  else if(gateAway())gateLock('ไม่ได้ใช้งานเกิน 15 นาที ปลดล็อกอีกครั้ง');
   else GS_.T.set('ddshop.hid','');});
 let gAsk=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();gAsk=e;$g('ginst').hidden=false;});
@@ -2406,7 +2523,7 @@ addEventListener('popstate',()=>{gGuard=false;if(document.body.classList.contain
   const b=document.querySelector('.gsdl button')||document.querySelector('#app .sheet .x')||document.querySelector('#app header.top>button.icon');
   if(b){b.click();gArm();}});
 if(GATE.url&&GATE.token&&!gateAway()){GS_.T.set('ddshop.hid','');gateOpen();}
-else if(GATE.token)gateLock('ไม่ได้ใช้งานเกิน 15 นาที ใส่รหัสผ่านอีกครั้ง');
+else if(GATE.token)gateLock('ไม่ได้ใช้งานเกิน 15 นาที ปลดล็อกอีกครั้ง');
 else gateShow();
 </script>
 </body>
