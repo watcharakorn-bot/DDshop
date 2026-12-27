@@ -523,6 +523,80 @@ body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden!important}
 [data-theme="dark"] .tile b{line-height:1.35}
 
 [data-theme="dark"] .brand{border-bottom-color:#F2C14E}
+/* ---------- จอคอม / โน้ตบุ๊ก (กว้าง 900px ขึ้นไป) ---------- */
+#side{display:none}
+@media (min-width:900px){
+body{--sw:252px}
+#side{display:flex;flex-direction:column;gap:6px;position:fixed;left:0;top:0;bottom:0;width:var(--sw);overflow-y:auto;padding:14px 12px 16px;background:var(--card);border-right:1.5px solid var(--line);z-index:12}
+body.locked #side{visibility:hidden}
+#side .slogo{border:0;padding:8px;border-radius:14px;background:linear-gradient(180deg,#0B2545,#163A6B);cursor:pointer}
+#side .slogo img{display:block;width:100%;height:auto}
+#side .sname{text-align:center;font-weight:700;font-size:18px;line-height:1.3}
+#side .sname small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+#side .snew{border:0;border-radius:12px;height:46px;margin:4px 0;background:var(--gold);color:#10131C;font:inherit;font-weight:700;font-size:16.5px;cursor:pointer}
+#side .si{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:4px 10px;border:1.5px solid transparent;border-radius:11px;background:none;color:var(--ink);font:inherit;font-size:15.5px;text-align:left;text-decoration:none;cursor:pointer}
+#side .si span:first-child{font-size:20px;width:26px;text-align:center;flex:none}
+#side .si span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side .si em{font-style:normal;font-size:12.5px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--pend-bg);color:var(--pend)}
+#side .si em.a{background:var(--warn-bg);color:var(--warn)}
+#side .si:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+#side .si.on{background:color-mix(in srgb,var(--acc) 20%,transparent);border-color:var(--acc);font-weight:700}
+#side hr{width:100%;border:0;border-top:1px solid var(--line);margin:4px 0}
+#side .sfoot{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:8px}
+#side .sfoot>*{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border:1.5px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:13.5px;text-decoration:none;cursor:pointer}
+:is(#side,#app) :is(button,a):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[data-theme="dark"] #side{background:linear-gradient(180deg,#0A1A38,#040916);border-right-color:#1E8BFF;box-shadow:0 0 18px rgba(30,139,255,.4)}
+[data-theme="dark"] #side .si.on{box-shadow:0 0 12px color-mix(in srgb,var(--acc) 50%,transparent)}
+[data-theme="dark"] #side .snew{box-shadow:0 0 14px rgba(255,210,63,.45)}
+#app{max-width:none;margin:0 0 0 var(--sw);padding-bottom:40px;display:flex;flex-direction:column}
+#app>main{width:100%;max-width:1640px;margin:0 auto;padding:0 28px;order:2}
+#app>.top>button.icon[data-act="home"]{display:none}
+#app>.top{padding-left:28px;min-height:70px}
+/* แท็บ บันทึก/รายการ/สรุป ขึ้นไปอยู่บนหัว */
+#app>.tabs{order:1;position:sticky;top:12px;align-self:flex-end;margin:-73px 28px 27px;background:none;border:0;box-shadow:none;padding:0}
+#app>.tabs div{max-width:none;gap:8px}
+#app>.tabs button{height:46px;padding:0 24px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;background:rgba(255,255,255,.08);cursor:pointer}
+#app>.tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc,#fff);text-shadow:none}
+/* หน้าแรก */
+.v-home #app>:is(.brand,.brand-sub,.homebtns,.fab){display:none}
+.v-home #app>main{display:flex;flex-wrap:wrap;gap:16px;padding-top:24px}
+.v-home #app>main>*{margin:0!important;flex:1 1 30%;min-width:290px}
+.v-home #app>main>.searchbtn{flex:1 1 100%;order:-3}
+.v-home #app>main>.hero{order:-2;flex-grow:1.15}
+.v-home #app>main>:is(.pendbox,.agebox,.reissbox){order:-1}
+.v-home #app>main>.tile{min-height:92px}
+/* ฟอร์มบิล: ข้อมูลบิลซ้าย รายการขวา */
+main.c-add>*{max-width:640px}
+/* หน้าต่างลงบิลด่วน */
+.sheet-bg{align-items:center;padding-left:var(--sw)}.sheet{border-radius:20px;border:1.5px solid var(--line)}
+#toast{left:calc(50% + var(--sw)/2);bottom:28px}
+/* หน้าการ์ด: 2 คอลัมน์ */
+main.c-sum,:is(.v-overview,.v-settings) #app>main{columns:2;column-gap:18px}
+main.c-sum>:not(section.card),:is(.v-overview,.v-settings) #app>main>:not(section.card){column-span:all}
+main.c-sum>section.card,:is(.v-overview,.v-settings) #app>main>section.card{break-inside:avoid;margin:3px 3px 15px}
+main.c-sum .metrics{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+main.c-sum .metrics>*{grid-column:auto}
+:is(.v-overview,.v-cat) .pnav3{max-width:560px}.v-overview #app>main>.seg{max-width:560px}
+main.c-list>.stmtbtn,main.c-sum>.stmtbtn{width:auto;padding:0 28px}
+main.c-list>.seg{max-width:720px}
+/* รายการบิล 2 คอลัมน์ */
+:is(main.c-list>.card.list,.v-search #sres .card.list,.v-credit .crlist){display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;align-items:start}
+:is(main.c-list>.card.list,.v-search #sres .card.list,.v-credit .crlist)>:is(h2,h3,p,.empty,.btn){grid-column:1/-1}
+.v-stock #stkwrap{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+.v-stock .stkbtns{max-width:560px}
+/* ใบแจ้งยอด: เลือกบิลซ้าย ตัวอย่างขวา */
+.v-stmt #app>main{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 18px;align-items:start}
+.v-stmt #app>main>*{grid-column:1}
+.v-stmt #app>main>section.card:nth-of-type(3){grid-column:2;grid-row:1/-1}
+.v-sdoc #app>main{max-width:820px}
+}
+@media (min-width:1120px){
+main.c-add>*{max-width:none}
+main.c-add{display:flow-root}
+main.c-add>.fA,main.c-add>.fC{float:left;clear:left;width:372px}
+main.c-add>.fB{float:right;width:calc(100% - 388px)}
+main.c-add>.seg{max-width:372px}
+}
 </style>
 </head>
 <body class="locked">
@@ -533,6 +607,7 @@ body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden!important}
 <div class="gpad"><button type="button" data-k="1" aria-label="1">1</button><button type="button" data-k="2" aria-label="2">2</button><button type="button" data-k="3" aria-label="3">3</button><button type="button" data-k="4" aria-label="4">4</button><button type="button" data-k="5" aria-label="5">5</button><button type="button" data-k="6" aria-label="6">6</button><button type="button" data-k="7" aria-label="7">7</button><button type="button" data-k="8" aria-label="8">8</button><button type="button" data-k="9" aria-label="9">9</button><button type="button" data-k="0" class="gk0" aria-label="0">0</button><button type="button" data-k="del" class="gdel" aria-label="ลบ">⌫</button></div>
 <div class="glinks"><button class="gl" type="button" id="gusepw">ใช้รหัสผ่านแทน</button><button class="gl" type="button" id="gforget">ลืม PIN</button><button class="gl" type="button" id="gskip" hidden>ข้ามไปก่อน</button></div></form>
 <p id="gmsg" role="alert"></p><button class="gl" type="button" id="ginst" hidden>ติดตั้งแอปลงเครื่องนี้</button></section>
+<aside id="side" aria-label="เมนูหลัก"></aside>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="gsbar" aria-hidden="true"></div><div id="gspill" role="status" aria-live="polite"></div><div id="gserr" role="alert"></div>
@@ -845,7 +920,7 @@ window.addEventListener('online',()=>{if(S.store==='sheet')schedReload(100);});
 
 function sheetLink(gid,row){const m=S.sheetMeta;if(!m||!m.url)return '';return m.url+'#gid='+gid+(row?'&range=A'+row:'');}
 
-const APP_VERSION='2.2',APP_VDATE='27 ธ.ค. 69',CODE_VERSION='2.2';
+const APP_VERSION='2.3',APP_VDATE='27 ธ.ค. 69',CODE_VERSION='2.2';
 function verMismatch(){const m=S.sheetMeta;return !!(m&&String(m.version||'')!==CODE_VERSION);}
 function verWarnH(){if(!verMismatch())return '';const sv=(S.sheetMeta&&S.sheetMeta.version)||'เก่ากว่า '+CODE_VERSION;return `<div class="verwarn" role="alert">⚠️ โค้ด 2 ไฟล์คนละเวอร์ชัน — แอป v${APP_VERSION} แต่ Code.gs v${esc(sv)} (ต้องการ v${CODE_VERSION}) ให้วาง Code.gs ล่าสุดแล้ว Deploy เวอร์ชันใหม่ และอัปโหลดไฟล์แอปล่าสุดขึ้น GitHub ระหว่างนี้อย่าเพิ่งบันทึกข้อมูลจากแอป</div>`;}
 
@@ -969,6 +1044,7 @@ function render(){
   else if(sc==='stock')h=stockV();
   else if(sc==='sdoc')h=sdocV();
   else h=catV();
+  {const bc=document.body.classList;[...bc].forEach(c=>{if(c.startsWith('v-'))bc.remove(c);});bc.add('v-'+S.view.screen);}sideR();
   const app=document.getElementById('app');
   const ccat=sc==='sdoc'?(stmtByNo(S.view.no)||{}).cat:sc==='cat'||sc==='stmt'?S.view.cat:sc==='drill'?(S.drill.find(x=>x.k==='cat')||{}).v:null;
   app.className=ccat?'k-'+catColor(ccat):'';
@@ -984,6 +1060,14 @@ function render(){
 }
 function storeNote(){return S.store==='sheet'?'ข้อมูลอยู่ใน Google Sheet · เปิดได้ทุกเครื่อง · v'+APP_VERSION:S.store==='cloud'?'ข้อมูลเก็บบนระบบ เปิดได้ทุกเครื่อง':S.store==='local'?'โหมดทดลอง ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น':'กำลังโหลดข้อมูล…';}
 
+function sideR(){const el=document.getElementById('side');if(!el)return;if(S.store==='loading'){el.innerHTML='';return;}
+  const v=S.view,sc=v.screen,src=logoSrc(),cc=sc==='cat'||sc==='stmt'?v.cat:null,ag=agingBills().length;
+  const it=(act,ic,t,on,x='',b='',k='')=>`<button class="si ${on?'on':''} ${k}" data-act="${act}" ${x}${on?' aria-current="page"':''}><span aria-hidden="true">${esc(ic)}</span><span>${t}</span>${b}</button>`;
+  el.innerHTML=`${src?`<button class="slogo" data-act="home" aria-label="หน้าแรก"><img src="${esc(src)}" alt="โลโก้"></button>`:''}<div class="sname">${esc(appName())}<small>v${APP_VERSION}</small></div>
+  ${visCats().length?'<button class="snew" data-act="quickopen">＋ บันทึกบิล</button>':''}
+  ${it('home','🏠','หน้าแรก',sc==='home')}${it('overview','📊','ภาพรวม',sc==='overview'||sc==='drill')}${it('search','🔍','ค้นหาบิล',sc==='search')}${it('gocredit','⏰','เครดิตค้าง',sc==='credit','',ag?`<em class="a" title="ค้างเกิน 30 วัน">${ag}</em>`:'')}<hr>
+  ${visCats().map(c=>{const n=S.bills.filter(b=>b.cat===c.id&&pendRows(b)>0).length;return it('snav',c.icon,esc(c.name),cc===c.id,`data-cat="${esc(c.id)}"`,n?`<em title="รอใส่ราคา">${n}</em>`:'','k-'+c.color);}).join('')}${it('gostock','📦','อะไหล่สต็อก',sc==='stock')}
+  <div class="sfoot"><button data-act="lockapp">🔒 ล็อก</button><button data-act="theme">${THEME==='light'?'☀️ สว่าง':'🌙 นีออน'}</button><button data-act="settings">⚙️ ตั้งค่า</button>${S.sheetMeta?`<a href="${esc(sheetLink(S.sheetMeta.itemGid,S.sheetMeta.itemLast))}" target="_blank" rel="noopener">📗 ชีต</a>`:''}</div>`;}
 function homeV(){
   const ym=today().slice(0,7),p={mode:'m',ym},vc=visCats();
   const all=totals(S.bills.filter(b=>inPeriod(b,p)&&vc.some(c=>c.id===b.cat)));
@@ -1158,7 +1242,7 @@ function quickH(){
 function catV(){
   const cat=S.view.cat,tab=S.view.tab;
   const body=tab==='add'?formV():tab==='list'?listV():sumV();
-  return `${hdr(esc(catIcon(cat)+' '+catName(cat)),catOf(cat)?.hidden?'หมวดนี้ถูกซ่อนจากหน้าแรก':'',S.ret?'goret':'home')}<main class="pad">${body}</main><nav class="tabs"><div>${[['add','บันทึก'],['list','รายการ'],['sum','สรุป']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</div></nav>`;
+  return `${hdr(esc(catIcon(cat)+' '+catName(cat)),catOf(cat)?.hidden?'หมวดนี้ถูกซ่อนจากหน้าแรก':'',S.ret?'goret':'home')}<main class="pad c-${S.view.tab}">${body}</main><nav class="tabs"><div>${[['add','บันทึก'],['list','รายการ'],['sum','สรุป']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="tab" data-v="${k}">${l}</button>`).join('')}</div></nav>`;
 }
 
 /* ---------- form ---------- */
@@ -1202,7 +1286,7 @@ function formV(){
   if(f.id)h+=`<div class="editbar"><span>กำลังแก้ไขบิลวันที่ ${thDate(f.dateTo)}</span><button class="link" data-act="cancelEdit">ยกเลิก</button></div>`;
   if(f.id&&isShop&&f.status==='credit'){const cb=S.bills.find(x=>x.id===f.id);if(cb&&cb.status==='credit')h+=`<section class="card list crlist ${cb.type==='sell'?'cr-recv':'cr-pay'}"><h2>${cb.type==='sell'?'▼ ค้างรับ':'▲ ค้างจ่าย'}</h2>${creditItem(cb)}</section>`;}
   if(!f.id)h+=`<div class="seg">${typesOf(f.cat).map(([t,l])=>`<button class="${f.type===t?'on':''}" data-act="ftype" data-v="${t}">${esc(l)}</button>`).join('')}</div>`;
-  h+=`<section class="card">`;
+  h+=`<section class="card fA">`;
   if(!isShop)h+=`<label class="f">แปลง<select data-f="plotId">${plotsOf(f.cat).map(p=>`<option value="${esc(p.id)}"${p.id===f.plotId?' selected':''}>${esc(p.name)} (${fm(num(p.rai),1)} ไร่)</option>`).join('')}</select></label>`;
   if(isShop&&f.type==='sell'){
     h+=`<label class="f">ลูกค้า<select data-f="customerId" data-re="1"><option value="">ลูกค้าทั่วไป / ไม่อยู่ในรายชื่อ</option>${custsOf(f.cat).slice().sort(byGroupName).map(x=>`<option value="${esc(x.id)}"${x.id===f.customerId?' selected':''}>${esc(x.name)}${x.group?' ('+esc(x.group)+')':''}</option>`).join('')}</select></label>`;
@@ -1220,9 +1304,9 @@ function formV(){
   if(isShop&&(f.payments||[]).length)h+=`<div class="f">ประวัติการชำระ (รวม ${fm(paidOf(f))} บาท)${f.payments.map((p,i)=>`<div class="payh"><span>${thDate(p.date)}${p.ref?` <small class="s">(${esc(p.ref)})</small>`:''}</span><b class="num">${fm(num(p.amt))}</b><button class="x" data-act="paydel" data-i="${i}" aria-label="ลบรายการชำระนี้">×</button></div>`).join('')}</div>`;
   if(isShop&&f.id){const sl=stmtsOfBill(f.id);if(sl.length){const why=S.bills.some(b=>b.id===f.id)?reissueWhy(S.bills.find(b=>b.id===f.id)):'';h+=`<div class="f">ใบแจ้งยอดที่มีบิลนี้${why?` <span class="badge b-reiss">⚠️ ต้องออกใหม่ (${why})</span>`:''}<div class="stmtchips">${sl.map(x=>`<button class="chip" data-act="sdoc" data-no="${esc(x.no)}">📄 ${esc(x.no)} <small>${thDate(x.date)}</small></button>`).join('')}</div></div>`;}}
   if(isShop)h+=`<div class="f">การชำระเงิน<div class="seg sm">${[['paid','จ่ายแล้ว'],['credit','ค้าง (เครดิต)']].map(([s,l])=>`<button class="${f.status===s?'on':''}" data-act="status" data-v="${s}">${l}</button>`).join('')}</div></div>`;
-  h+=`</section><section class="card"><h2>${sale?'รายการในบิล (แยกวันหรือใส่ยอดรวมแถวเดียวก็ได้)':'รายการในบิล'}</h2><div id="rows">${f.rows.map((r,i)=>rowH(f,r,i)).join('')}</div><div class="rowsum" id="rowsum"></div><button class="btn ghost" data-act="addrow">+ เพิ่มรายการ</button>`;
+  h+=`</section><section class="card fB"><h2>${sale?'รายการในบิล (แยกวันหรือใส่ยอดรวมแถวเดียวก็ได้)':'รายการในบิล'}</h2><div id="rows">${f.rows.map((r,i)=>rowH(f,r,i)).join('')}</div><div class="rowsum" id="rowsum"></div><button class="btn ghost" data-act="addrow">+ เพิ่มรายการ</button>`;
   if(k!=='rubber'&&sale)h+=`<div style="margin-top:12px">${field('cutCost','ค่าตัด / ค่าขน ของบิลนี้ (บาท)',f.cutCost,'number','0')}</div>`;
-  h+=`</section>`+photoSecH(f)+`<section class="card">${field('note','หมายเหตุ / เลขที่บิล',f.note,'text','')}<div class="tot" id="totals"></div><p class="err" id="ferr"></p><button class="btn" data-act="save">${f.id?'บันทึกการแก้ไข':'บันทึกบิล'}</button>${f.id&&S.billRow&&S.billRow[f.id]&&S.sheetMeta?`<a class="btn ghost sheetlink" href="${esc(sheetLink(S.sheetMeta.billGid,S.billRow[f.id]))}" target="_blank" rel="noopener">📊 ดูบิลนี้ในชีต</a>`:''}${f.id?`<button class="btn ghost" style="margin-top:8px" data-act="copybill">📋 คัดลอกเป็นบิลใหม่</button><button class="btn danger" data-act="del">${S.delArm===f.id?'แตะอีกครั้งเพื่อยืนยันการลบ':'ลบบิลนี้'}</button>`:''}</section>`;
+  h+=`</section>`+photoSecH(f)+`<section class="card fC">${field('note','หมายเหตุ / เลขที่บิล',f.note,'text','')}<div class="tot" id="totals"></div><p class="err" id="ferr"></p><button class="btn" data-act="save">${f.id?'บันทึกการแก้ไข':'บันทึกบิล'}</button>${f.id&&S.billRow&&S.billRow[f.id]&&S.sheetMeta?`<a class="btn ghost sheetlink" href="${esc(sheetLink(S.sheetMeta.billGid,S.billRow[f.id]))}" target="_blank" rel="noopener">📊 ดูบิลนี้ในชีต</a>`:''}${f.id?`<button class="btn ghost" style="margin-top:8px" data-act="copybill">📋 คัดลอกเป็นบิลใหม่</button><button class="btn danger" data-act="del">${S.delArm===f.id?'แตะอีกครั้งเพื่อยืนยันการลบ':'ลบบิลนี้'}</button>`:''}</section>`;
   return h;
 }
 function updTotals(){
@@ -2278,8 +2362,12 @@ const ACT={
   goret(){S.view=S.ret||{screen:'home'};S.ret=null;},
   open(t){const cat=t.dataset.cat;S.view={screen:'cat',cat,tab:'add'};S.form=newForm(cat);S.formTouched=false;S.delArm=null;S.ret=null;},
   quickopen(){S.quick=true;},
+  snav(t){const cat=t.dataset.cat,tab=S.view.screen==='cat'?S.view.tab:'add';S.stash=S.stash||{};S.quick=false;
+    if(S.form&&S.formTouched&&!S.form.id)S.stash[S.form.cat]=S.form;
+    if(!(S.form&&S.form.cat===cat&&!S.form.id&&S.formTouched)){S.form=S.stash[cat]||newForm(cat);S.formTouched=!!S.stash[cat];}
+    delete S.stash[cat];S.view={screen:'cat',cat,tab};S.delArm=null;S.ret=null;S.edit=null;window.scrollTo(0,0);},
   quickclose(){S.quick=false;},
-  quick(t){const cat=t.dataset.cat;S.quick=false;S.view={screen:'cat',cat,tab:'add'};S.form=newForm(cat,t.dataset.type);S.formTouched=false;S.delArm=null;S.ret=null;window.scrollTo(0,0);},
+  quick(t){const cat=t.dataset.cat;if(S.form&&S.formTouched&&!S.form.id){S.stash=S.stash||{};S.stash[S.form.cat]=S.form;}S.quick=false;S.view={screen:'cat',cat,tab:'add'};S.form=newForm(cat,t.dataset.type);S.formTouched=false;S.delArm=null;S.ret=null;window.scrollTo(0,0);},
   tab(t){S.view.tab=t.dataset.v;S.delArm=null;if(t.dataset.v==='add'&&(!S.form||S.form.cat!==S.view.cat)){S.form=newForm(S.view.cat);S.formTouched=false;}},
   ftype(t){S.form=newForm(S.form.cat,t.dataset.v,S.form);S.formTouched=false;},
   status(t){S.form.status=t.dataset.v;S.formTouched=true;},
