@@ -523,6 +523,37 @@ body.locked{overflow:hidden}body.locked>:not(#gate){visibility:hidden!important}
 [data-theme="dark"] .tile b{line-height:1.35}
 
 [data-theme="dark"] .brand{border-bottom-color:#F2C14E}
+/* ---------- v2.4 โหมดสว่างใช้ไอคอนและตำแหน่งเดียวกับนีออน ---------- */
+.lemo{display:none}
+:root:not([data-theme="dark"]) .brand-sub{padding:2px 16px 10px}
+:root:not([data-theme="dark"]) :is(.searchbtn,.hero,.tile,.pendbox,.agebox,.reissbox){margin-bottom:10px;border:1.5px solid var(--nb);border-radius:18px;box-shadow:0 2px 6px rgba(11,37,69,.10)}
+:root:not([data-theme="dark"]) .searchbtn{--nb:#8FB4E3;border-radius:22px}
+:root:not([data-theme="dark"]) :is(.pendbox,.agebox,.reissbox){position:relative;padding:9px 34px 9px 80px;min-height:70px;font-size:17.5px;color:var(--nt)}
+:root:not([data-theme="dark"]) .pendbox{--nb:#8E3FD6;--nt:#6A1FB0;background:linear-gradient(105deg,#EBD9FF,#FBF7FF 60%)}
+:root:not([data-theme="dark"]) :is(.agebox,.agebox.hot){--nb:#D8432B;--nt:#A82410;background:linear-gradient(105deg,#FFD9CC,#FFF8F5 60%)}
+:root:not([data-theme="dark"]) .reissbox{--nb:#2F7FE0;--nt:#0B4FA8;background:linear-gradient(105deg,#D3E6FF,#F6FAFF 60%)}
+:root:not([data-theme="dark"]) .agebox small{font-size:12.4px}:root:not([data-theme="dark"]) .pendchips{margin-top:5px}
+:root:not([data-theme="dark"]) .hero{--nb:#2F7FE0;position:relative;padding:10px 14px 10px 80px;background:linear-gradient(105deg,#D3E6FF,#fff 55%)}
+:root:not([data-theme="dark"]) .hero .v{margin:0 0 4px;font-size:38px}:root:not([data-theme="dark"]) .hero .row2{margin-top:0}:root:not([data-theme="dark"]) .hero .go{margin-top:5px}
+:root:not([data-theme="dark"]) :is(.hero,.pendbox,.agebox,.reissbox)::before{content:"";position:absolute;left:12px;top:50%;translate:0 -50%;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:36px;line-height:1;background-color:#fff;box-shadow:0 1px 4px color-mix(in srgb,var(--nb) 45%,transparent)}
+:root:not([data-theme="dark"]) .hero::before{content:"💰";top:42px}:root:not([data-theme="dark"]) .agebox::before{content:"⏰"}:root:not([data-theme="dark"]) .reissbox::before{content:"📄"}
+:root:not([data-theme="dark"]) .pendbox::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A28C8' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z'/%3E%3C/svg%3E") center/38px no-repeat}
+:root:not([data-theme="dark"]) .hero::after{content:"";position:absolute;right:16px;top:20px;width:62px;height:62px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='%232F8DE8'%3E%3Cpath d='M4 34h7v11H4zM15 28h7v17h-7zM26 22h7v23h-7zM37 15h7v30h-7z'/%3E%3C/g%3E%3Cpath d='M3 25l12-9 7 4L40 5M31 4h10v10' fill='none' stroke='%230B4FA8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+:root:not([data-theme="dark"]) :is(.pendbox,.agebox,.reissbox,.tile)::after{content:"";width:10px;height:10px;border:solid var(--nt,#33507A);border-width:2.5px 2.5px 0 0;rotate:45deg;border-radius:1px}
+:root:not([data-theme="dark"]) :is(.pendbox,.agebox,.reissbox)::after{position:absolute;right:18px;top:50%;translate:0 -50%}
+:root:not([data-theme="dark"]) .tile{--nb:var(--acc);grid-template-columns:auto minmax(0,1fr) auto auto;padding:5px 18px 5px 12px;background:linear-gradient(105deg,color-mix(in srgb,var(--acc) 18%,#fff),#fff 50%)}
+:root:not([data-theme="dark"]) .tile.stocktile{--acc:#B4691A}:root:not([data-theme="dark"]) .tile.stocktile .n{color:var(--ink)}
+:root:not([data-theme="dark"]) .tile-ic{width:46px;height:46px;font-size:32px;background:#fff;box-shadow:0 1px 4px color-mix(in srgb,var(--acc) 40%,transparent)}
+:root:not([data-theme="dark"]) .tile b{line-height:1.35}
+:root:not([data-theme="dark"]) .homebtns>*{border-color:#8FB4E3;box-shadow:0 1px 4px rgba(11,37,69,.08)}
+/* แถบปุ่มบันทึกบิลติดล่างจอ */
+.v-home #app{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.fabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:14px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 26%);pointer-events:none}
+.fabbar .fab{position:static;display:block;width:100%;max-width:528px;height:54px;margin:0 auto;border-radius:16px;border-width:2px;font-size:19px;font-weight:700;pointer-events:auto}
+@media (max-width:400px){
+:root:root .agebox{font-size:16px}
+:root:root .hero::after{width:50px;height:50px;right:14px;top:26px}
+}
 /* ---------- จอคอม / โน้ตบุ๊ก (กว้าง 900px ขึ้นไป) ---------- */
 #side{display:none}
 @media (min-width:900px){
@@ -558,7 +589,8 @@ body.locked #side{visibility:hidden}
 #app>.tabs button{height:46px;padding:0 24px;border:1.5px solid rgba(255,255,255,.3);border-radius:12px;color:#fff;background:rgba(255,255,255,.08);cursor:pointer}
 #app>.tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc,#fff);text-shadow:none}
 /* หน้าแรก */
-.v-home #app>:is(.brand,.brand-sub,.homebtns,.fab){display:none}
+.v-home #app>:is(.brand,.brand-sub,.homebtns,.fabbar){display:none}
+.v-home #app{padding-bottom:40px}
 .v-home #app>main{display:flex;flex-wrap:wrap;gap:16px;padding-top:24px}
 .v-home #app>main>*{margin:0!important;flex:1 1 30%;min-width:290px}
 .v-home #app>main>.searchbtn{flex:1 1 100%;order:-3}
@@ -920,7 +952,7 @@ window.addEventListener('online',()=>{if(S.store==='sheet')schedReload(100);});
 
 function sheetLink(gid,row){const m=S.sheetMeta;if(!m||!m.url)return '';return m.url+'#gid='+gid+(row?'&range=A'+row:'');}
 
-const APP_VERSION='2.3',APP_VDATE='27 ธ.ค. 69',CODE_VERSION='2.2';
+const APP_VERSION='2.4',APP_VDATE='28 ธ.ค. 69',CODE_VERSION='2.2';
 function verMismatch(){const m=S.sheetMeta;return !!(m&&String(m.version||'')!==CODE_VERSION);}
 function verWarnH(){if(!verMismatch())return '';const sv=(S.sheetMeta&&S.sheetMeta.version)||'เก่ากว่า '+CODE_VERSION;return `<div class="verwarn" role="alert">⚠️ โค้ด 2 ไฟล์คนละเวอร์ชัน — แอป v${APP_VERSION} แต่ Code.gs v${esc(sv)} (ต้องการ v${CODE_VERSION}) ให้วาง Code.gs ล่าสุดแล้ว Deploy เวอร์ชันใหม่ และอัปโหลดไฟล์แอปล่าสุดขึ้น GitHub ระหว่างนี้อย่าเพิ่งบันทึกข้อมูลจากแอป</div>`;}
 
@@ -1081,7 +1113,7 @@ function homeV(){
   const pc=allCats().map(c=>[c.id,S.bills.filter(b=>b.cat===c.id&&pendRows(b)>0).length]).filter(x=>x[1]>0);
   if(pc.length){const tot=pc.reduce((s,x)=>s+x[1],0);h+=`<button class="pendbox" data-act="gopend" data-cat="${esc(pc[0][0])}">🟣 มีบิลรอใส่ราคา ${tot} บิล<small>แตะเพื่อไปเติมราคา</small><span class="pendchips">${pc.map(([k,n])=>`<span>${catIcon(k)} ${esc(catName(k))} ${n}</span>`).join('')}</span></button>`;}
   const ag=agingBills();
-  if(ag.length){const a60=ag.filter(b=>ageDays(b)>60).length,sum=ag.reduce((s,b)=>s+dueOf(b),0);h+=`<button class="agebox${a60?' hot':''}" data-act="gocredit"><span class="lemo">⏰ </span>เครดิตค้างเกิน 30 วัน ${ag.length} บิล<small>รวม ${fm(sum)} บาท${a60?` | เกิน 60 วัน ${a60} บิล`:''} <span style="white-space:nowrap">แตะเพื่อดู</span></small></button>`;}
+  if(ag.length){const a60=ag.filter(b=>ageDays(b)>60).length,sum=ag.reduce((s,b)=>s+dueOf(b),0);h+=`<button class="agebox${a60?' hot':''}" data-act="gocredit"><span class="lemo">⏰ </span>เครดิตค้างเกิน 30 วัน ${ag.length} บิล<small>รวม ${fm(sum)} บาท${a60?` | เกิน 60 วัน ${a60} บิล`:''}</small></button>`;}
   const rb=reissueBills();
   if(rb.length){const ps=new Set(rb.map(b=>b.cat+'|'+b.type+'|'+pKey(b)));h+=`<button class="reissbox" data-act="goreiss" data-id="${esc(rb[0].id)}"><span class="lemo">📄 </span>มี ${rb.length} บิล${rb.some(b=>reissueWhy(b)==='เติมราคาแล้ว')?'เติมราคาแล้ว':'ถูกแก้ไข'} ต้องออกใบแจ้งยอดใหม่<small>${[...new Set(rb.map(b=>b.party||'ไม่ระบุชื่อ'))].map(esc).join(', ')}${ps.size>1?` (${ps.size} ราย)`:''} · แตะเพื่อสร้างใบใหม่</small></button>`;}
   h+=`<button class="hero" data-act="overview"><div class="l">กำไรรวมทุกหมวด ${ymLabel(ym)}</div><div class="v num ${all.net<0?'neg':''}">${fm(all.net)} <small>บาท</small></div><div class="row2"><span>รายรับ <b class="num pos">${fm(all.inc)}</b></span><span>รายจ่าย <b class="num neg">${fm(all.exp)}</b></span></div><span class="go">ดูภาพรวมทั้งหมด ›</span></button>`;
@@ -1091,7 +1123,7 @@ function homeV(){
   if(!vc.length&&S.store!=='loading')h+=`<div class="card empty"><p>ยังไม่มีหมวด เพิ่มหมวดแรกในหน้าตั้งค่า</p><button class="btn" data-act="settings">ไปที่ตั้งค่า</button></div>`;
   else if(vc.some(c=>c.kind!=='shop'&&!plotsOf(c.id).length)&&S.store!=='loading')h+=`<div class="card"><p class="note">บางหมวดสวนยังไม่มีแปลง เพิ่มแปลงก่อนบันทึกบิล</p><button class="btn ghost" data-act="settings">ไปที่ตั้งค่า</button></div>`;
   h+='</main>';
-  if(vc.length)h+=`<button class="fab" data-act="quickopen" aria-label="บันทึกด่วน">＋</button>`;
+  if(vc.length)h+=`<div class="fabbar"><button class="fab" data-act="quickopen">＋ บันทึกบิล</button></div>`;
   return h;
 }
 /* ---------- spare-parts stock (not counted in accounts) ---------- */
@@ -1514,6 +1546,15 @@ const isMark=ch=>/[ัิ-ฺ็-๎]/.test(ch);
 function wrapText(ctx,text,maxW){const out=[];let line='';for(const ch of Array.from(String(text||''))){const t=line+ch;if(ctx.measureText(t).width>maxW&&line&&!isMark(ch)){out.push(line);line=ch;}else line=t;}if(line)out.push(line);return out.length?out:[''];}
 let LOGO_IMGS={};
 function loadLogo(src){if(!src)return Promise.resolve(null);if(LOGO_IMGS[src])return Promise.resolve(LOGO_IMGS[src]);return new Promise(r=>{const i=new Image();const to=setTimeout(()=>r(null),3000);i.onload=()=>{clearTimeout(to);LOGO_IMGS[src]=i;r(i);};i.onerror=()=>{clearTimeout(to);r(null);};i.src=src;});}
+/* ลายเส้นเฉียงอ่อนๆ ที่มุมขวาบนและซ้ายล่างของรูปเอกสาร */
+function docBg(ctx,W,H,top){
+  ctx.save();ctx.beginPath();ctx.rect(0,top,W,H-top);ctx.clip();
+  const band=(x,w,col,up)=>{const y0=up?top:H,s=up?1:-1,X=up?W-x:x,ex=up?W+40:-40;ctx.fillStyle=col;ctx.beginPath();
+    ctx.moveTo(X,y0);ctx.lineTo(X-s*w,y0);ctx.lineTo(ex,y0+s*(x+w+40)*.9);ctx.lineTo(ex,y0+s*(x+40)*.9);ctx.fill();};
+  for(const up of [true,false]){band(60,70,'rgba(20,90,200,.10)',up);band(150,14,'rgba(200,30,50,.16)',up);band(184,46,'rgba(20,90,200,.07)',up);band(250,6,'rgba(200,30,50,.13)',up);band(280,90,'rgba(20,90,200,.045)',up);band(390,5,'rgba(20,90,200,.12)',up);}
+  ctx.restore();
+}
+function rrect(ctx,x,y,w,h,r){const [a,b,c,d]=r;ctx.beginPath();ctx.moveTo(x+a,y);ctx.arcTo(x+w,y,x+w,y+h,b);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,a);ctx.closePath();}
 async function buildStatementCanvas(){
   const st=S.stmt,kind=st.kind;
   const bills=stmtBills().filter(b=>st.sel[b.id]).sort((a,b)=>(a.dateTo||'').localeCompare(b.dateTo||''));
@@ -1528,6 +1569,7 @@ async function buildStatementCanvas(){
     const T=(txt,x,y,font,color,align='left')=>{ctx.font=font;if(go){ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(txt,x,y);}};
     const R=(x,y,w,h,color)=>{if(go){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}};
     if(go)R(0,0,W,ctx.canvas.height,'#FFFFFF');
+    if(go)docBg(ctx,W,ctx.canvas.height,250);
     R(0,0,W,240,NAVY);R(0,240,W,10,GOLD);
     if(go&&logo){const lh=190,lw=Math.min(560,lh*logo.width/logo.height),lh2=lw*logo.height/logo.width;ctx.drawImage(logo,P-16,24+(190-lh2)/2,lw,lh2);}
     else if(!logo){ctx.font=F(600,38);const ln=wrapText(ctx,appName(),520).slice(0,2);ln.forEach((t,i)=>T(t,P,110+i*48,F(600,38),'#FFFFFF'));}
@@ -1561,13 +1603,16 @@ async function buildStatementCanvas(){
       else if(bd<=0&&bt>0){T('ชำระครบแล้ว',amtX-16,y+28,F(400,24),GREEN,'right');y+=36;}
       y+=14;R(P,y,W-2*P,1,LINE);y+=24;
     });
-    y+=10;const bh=pendN?250:210;
-    if(go){ctx.strokeStyle=NAVY;ctx.lineWidth=4;ctx.strokeRect(P+2,y,W-2*P-4,bh);}
-    T('รวมทุกบิล',P+30,y+52,F(400,28),INK);T(fm(tot)+' บาท',W-P-30,y+52,F(400,28),INK,'right');
-    T('ชำระแล้ว',P+30,y+96,F(400,28),GREEN);T(fm(paid)+' บาท',W-P-30,y+96,F(400,28),GREEN,'right');
-    R(P+30,y+118,W-2*P-60,2,LINE);
-    T(kind==='sell'?'ยอดคงค้างที่ต้องชำระ':'ยอดค้างจ่ายรวม',P+30,y+176,F(600,32),INK);T(fm(due)+' บาท',W-P-30,y+180,F(600,48),RED,'right');
-    if(pendN)T(`* มี ${pendN} รายการที่รอราคา ยังไม่รวมในยอด`,P+30,y+226,F(400,22),PURPLE);
+    y+=10;const th=pendN?158:122,bw=W-2*P,full=due<=0&&tot>0&&!pendN,bh=th+(full?92:108);
+    if(go){const bar=full?GREEN:NAVY;
+      ctx.fillStyle='#E1ECFB';rrect(ctx,P,y,bw,bh,[20,20,20,20]);ctx.fill();
+      ctx.fillStyle=bar;rrect(ctx,P,y+th,bw,bh-th,[0,0,20,20]);ctx.fill();
+      ctx.strokeStyle=bar;ctx.lineWidth=4;rrect(ctx,P,y,bw,bh,[20,20,20,20]);ctx.stroke();}
+    T('รวมทุกบิล',P+30,y+50,F(500,28),INK);T(fm(tot)+' บาท',W-P-30,y+50,F(600,28),INK,'right');
+    T('ชำระแล้ว',P+30,y+96,F(500,28),GREEN);T(fm(paid)+' บาท',W-P-30,y+96,F(600,28),GREEN,'right');
+    if(pendN)T(`* มี ${pendN} รายการที่รอราคา ยังไม่รวมในยอด`,P+30,y+136,F(500,22),PURPLE);
+    if(full)T('✓ ชำระครบแล้ว',W/2,y+th+60,F(600,42),'#FFFFFF','center');
+    else{T(kind==='sell'?'ยอดคงค้างที่ต้องชำระ':'ยอดค้างจ่ายรวม',P+30,y+th+66,F(600,34),'#FFFFFF');T(fm(due)+' บาท',W-P-30,y+th+73,F(700,58),'#FFD04A','right');}
     y+=bh+56;T(appName(),W/2,y,F(600,24),NAVY,'center');y+=44;
     return y;
   };
@@ -1920,6 +1965,7 @@ async function buildOvCanvas(){
     const RR=(x,y,w,h,r,fill,stroke,lw=3)=>{if(!go)return;ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}};
     const delta=(x,y,a,b,invert,align='left')=>{const d=pct(a,b);if(d==null||!isFinite(d))return;const up=d>=0,good=invert?!up:up;T(`${up?'▲':'▼'} ${fm(Math.abs(d),0)}%`,x,y,F(600,24),good?POS:NEG,align);};
     if(go)R(0,0,W,ctx.canvas.height,'#FFFFFF');
+    if(go)docBg(ctx,W,ctx.canvas.height,250);
     R(0,0,W,240,NAVY);R(0,240,W,10,GOLD);
     if(go&&logo){const lw=Math.min(560,190*logo.width/logo.height),lh2=lw*logo.height/logo.width;ctx.drawImage(logo,P-16,24+(190-lh2)/2,lw,lh2);}
     else if(!logo){ctx.font=F(600,38);wrapText(ctx,appName(),520).slice(0,2).forEach((s,i)=>T(s,P,110+i*48,F(600,38),'#FFFFFF'));}
