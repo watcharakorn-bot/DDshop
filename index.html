@@ -629,6 +629,17 @@ main.c-add>.fA,main.c-add>.fC{float:left;clear:left;width:372px}
 main.c-add>.fB{float:right;width:calc(100% - 388px)}
 main.c-add>.seg{max-width:372px}
 }
+/* ---------- v2.5 ใบแจ้งยอดทั้งหมด ---------- */
+.stmtit{display:flex!important;gap:10px}.it.stmtit>span.ck{flex:none;width:28px;min-width:0;margin-right:0}
+.strow{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}.strow:last-child{border-bottom:0}
+.strow .it{flex:1;min-width:0;border:0}.strow .it b{font-weight:600}
+.stbd{display:block;margin-top:4px}.stbd .badge{margin-left:0;font-size:13px;padding:2px 9px}
+.stn{margin-left:8px;font-size:13px;color:var(--mute)}
+.stpic{flex:none;align-self:center;width:54px;height:54px;margin-left:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:21px;line-height:1.1;cursor:pointer}
+.stpic small{display:block;font-size:12px}
+.stmttile{--acc:#1F6FD0}[data-theme="dark"] .stmttile{--acc:#4DA3FF}
+@media (min-width:900px){.v-stmts .stlist{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.v-stmts .strow:last-child{border-bottom:1px solid var(--line)}
+.v-stmt #app>main{grid-template-rows:auto auto auto auto 1fr}}
 </style>
 </head>
 <body class="locked">
@@ -952,7 +963,7 @@ window.addEventListener('online',()=>{if(S.store==='sheet')schedReload(100);});
 
 function sheetLink(gid,row){const m=S.sheetMeta;if(!m||!m.url)return '';return m.url+'#gid='+gid+(row?'&range=A'+row:'');}
 
-const APP_VERSION='2.4',APP_VDATE='28 ธ.ค. 69',CODE_VERSION='2.2';
+const APP_VERSION='2.5',APP_VDATE='30 ธ.ค. 69',CODE_VERSION='2.2';
 function verMismatch(){const m=S.sheetMeta;return !!(m&&String(m.version||'')!==CODE_VERSION);}
 function verWarnH(){if(!verMismatch())return '';const sv=(S.sheetMeta&&S.sheetMeta.version)||'เก่ากว่า '+CODE_VERSION;return `<div class="verwarn" role="alert">⚠️ โค้ด 2 ไฟล์คนละเวอร์ชัน — แอป v${APP_VERSION} แต่ Code.gs v${esc(sv)} (ต้องการ v${CODE_VERSION}) ให้วาง Code.gs ล่าสุดแล้ว Deploy เวอร์ชันใหม่ และอัปโหลดไฟล์แอปล่าสุดขึ้น GitHub ระหว่างนี้อย่าเพิ่งบันทึกข้อมูลจากแอป</div>`;}
 
@@ -1075,6 +1086,7 @@ function render(){
   else if(sc==='credit')h=creditV();
   else if(sc==='stock')h=stockV();
   else if(sc==='sdoc')h=sdocV();
+  else if(sc==='stmts')h=stmtsV();
   else h=catV();
   {const bc=document.body.classList;[...bc].forEach(c=>{if(c.startsWith('v-'))bc.remove(c);});bc.add('v-'+S.view.screen);}sideR();
   const app=document.getElementById('app');
@@ -1097,7 +1109,7 @@ function sideR(){const el=document.getElementById('side');if(!el)return;if(S.sto
   const it=(act,ic,t,on,x='',b='',k='')=>`<button class="si ${on?'on':''} ${k}" data-act="${act}" ${x}${on?' aria-current="page"':''}><span aria-hidden="true">${esc(ic)}</span><span>${t}</span>${b}</button>`;
   el.innerHTML=`${src?`<button class="slogo" data-act="home" aria-label="หน้าแรก"><img src="${esc(src)}" alt="โลโก้"></button>`:''}<div class="sname">${esc(appName())}<small>v${APP_VERSION}</small></div>
   ${visCats().length?'<button class="snew" data-act="quickopen">＋ บันทึกบิล</button>':''}
-  ${it('home','🏠','หน้าแรก',sc==='home')}${it('overview','📊','ภาพรวม',sc==='overview'||sc==='drill')}${it('search','🔍','ค้นหาบิล',sc==='search')}${it('gocredit','⏰','เครดิตค้าง',sc==='credit','',ag?`<em class="a" title="ค้างเกิน 30 วัน">${ag}</em>`:'')}<hr>
+  ${it('home','🏠','หน้าแรก',sc==='home')}${it('overview','📊','ภาพรวม',sc==='overview'||sc==='drill')}${it('search','🔍','ค้นหาบิล',sc==='search')}${it('gocredit','⏰','เครดิตค้าง',sc==='credit','',ag?`<em class="a" title="ค้างเกิน 30 วัน">${ag}</em>`:'')}${S.stmts.length?it('gostmts','📄','ใบแจ้งยอด',sc==='stmts'||sc==='sdoc'):''}<hr>
   ${visCats().map(c=>{const n=S.bills.filter(b=>b.cat===c.id&&pendRows(b)>0).length;return it('snav',c.icon,esc(c.name),cc===c.id,`data-cat="${esc(c.id)}"`,n?`<em title="รอใส่ราคา">${n}</em>`:'','k-'+c.color);}).join('')}${it('gostock','📦','อะไหล่สต็อก',sc==='stock')}
   <div class="sfoot"><button data-act="lockapp">🔒 ล็อก</button><button data-act="theme">${THEME==='light'?'☀️ สว่าง':'🌙 นีออน'}</button><button data-act="settings">⚙️ ตั้งค่า</button>${S.sheetMeta?`<a href="${esc(sheetLink(S.sheetMeta.itemGid,S.sheetMeta.itemLast))}" target="_blank" rel="noopener">📗 ชีต</a>`:''}</div>`;}
 function homeV(){
@@ -1120,6 +1132,7 @@ function homeV(){
   h+=vc.map(c=>{const t=totals(billsIn(c.id,p));
     return `<button class="tile k-${c.color}" data-act="open" data-cat="${esc(c.id)}"><span class="tile-ic" aria-hidden="true">${esc(c.icon)}</span><span><b>${esc(c.name)}</b><span class="l">กำไรเดือนนี้</span></span><span class="n num ${t.net<0?'neg':''}">${fm(t.net)}</span></button>`;}).join('');
   if(S.store!=='loading'){const st=stockSum();h+=`<button class="tile stocktile" data-act="gostock"><span class="tile-ic" aria-hidden="true">📦</span><span><b>อะไหล่สต็อก</b><span class="l">${st.n?`${st.n} รายการ${st.out?` · หมด ${st.out}`:''}`:'ยังไม่มีรายการ แตะเพื่อเพิ่ม'}</span></span><span class="n num">${st.n?'~'+fm(st.val):''}</span></button>`;}
+  if(S.stmts.length){const k=S.stmts.filter(x=>stmtOpen(stmtInfo(x).st)).length;h+=`<button class="tile stmttile" data-act="gostmts"><span class="tile-ic" aria-hidden="true">📄</span><span><b>ใบแจ้งยอด</b><span class="l">${k?`ยังค้าง ${k} ใบ`:'ชำระครบทุกใบ'}</span></span><span class="n num">${S.stmts.length} ใบ</span></button>`;}
   if(!vc.length&&S.store!=='loading')h+=`<div class="card empty"><p>ยังไม่มีหมวด เพิ่มหมวดแรกในหน้าตั้งค่า</p><button class="btn" data-act="settings">ไปที่ตั้งค่า</button></div>`;
   else if(vc.some(c=>c.kind!=='shop'&&!plotsOf(c.id).length)&&S.store!=='loading')h+=`<div class="card"><p class="note">บางหมวดสวนยังไม่มีแปลง เพิ่มแปลงก่อนบันทึกบิล</p><button class="btn ghost" data-act="settings">ไปที่ตั้งค่า</button></div>`;
   h+='</main>';
@@ -1518,6 +1531,34 @@ function sdocV(){
   h+=`<div class="danger-zone"><button class="btn danger" data-act="sdocdel">${S.delArm==='st'+x.no?'แตะอีกครั้งเพื่อยืนยันการยกเลิกเลขที่':'ยกเลิกเลขที่ใบแจ้งยอดนี้'}</button><p class="note">ยกเลิกแล้วบิลจะไม่ติดเลขที่นี้ (ยอดชำระที่บันทึกไว้ยังอยู่)</p></div>`;
   return h+'</main>';
 }
+/* ---------- ใบแจ้งยอดทั้งหมด ---------- */
+function stmtInfo(x){
+  const bs=sdocBills(x),gone=(x.billIds||[]).length-bs.length,due=bs.reduce((a,b)=>a+dueOf(b),0);
+  const tot=bs.reduce((a,b)=>a+totalOf(b),0),pend=bs.some(b=>pendRows(b)>0);
+  const changed=gone>0||bs.some(b=>{const n=(x.snap||{})[b.id];return n&&(Math.abs(totalOf(b)-n.total)>0.001||pendRows(b)!==n.pend);});
+  const newer=bs.length&&bs.every(b=>lastStmt(b).no!==x.no)?lastStmt(bs[bs.length-1]).no:'';
+  const st=newer?'old':!bs.length?'gone':bs.some(b=>reissueWhy(b)&&lastStmt(b).no===x.no)?'re':due>0?'due':pend?'pend':'done';
+  return {bs,gone,due,tot,changed,newer,st};
+}
+const stmtOpen=st=>st==='due'||st==='re'||st==='pend';
+function stmtsV(){
+  const all=S.stmts.map(x=>stmtInfo(x)),n=k=>k==='all'?all.length:all.filter(i=>k==='due'?stmtOpen(i.st):i.st===k).length;
+  if(!S.tf)S.tf='all';
+  let h=hdr('📄 ใบแจ้งยอดทั้งหมด',`${all.length} ใบ · ใบใหม่สุดอยู่บน`,'stmtsback')+'<main class="pad">';
+  if(!all.length)return h+'<div class="card empty"><p>ยังไม่เคยออกใบแจ้งยอด</p><p class="note">ไปที่หมวดขายของ › รายการ › สร้างใบแจ้งยอด</p></div></main>';
+  h+=`<input type="search" class="srch" data-stq="1" placeholder="เลขที่ใบ หรือชื่อลูกค้า/ร้าน" value="${esc(S.tq||'')}" enterkeyhint="search">`;
+  h+=`<div class="chips" style="margin-top:10px">${[['all','ทั้งหมด'],['due','ยังค้าง'],['done','ชำระครบ'],['re','ต้องออกใหม่']].filter(([k])=>k!=='re'||n('re')||S.tf==='re').map(([k,l])=>`<button class="chip ${S.tf===k?'on':''}" data-act="stmtf" data-v="${k}">${l} ${n(k)}</button>`).join('')}<button class="chip ${S.stmtNote!==false?'on':''}" data-act="stmtnote" aria-pressed="${S.stmtNote!==false}">${S.stmtNote!==false?'☑':'☐'} หมายเหตุในรูป</button></div>`;
+  return h+`<div id="stres">${stmtsRes()}</div></main>`;
+}
+function stmtsRes(){
+  const q=normName(String(S.tq||'').trim());
+  const a=S.stmts.map(x=>({x,i:stmtInfo(x)})).filter(({x,i})=>(S.tf==='all'||(S.tf==='due'?stmtOpen(i.st):i.st===S.tf))&&(!q||normName(x.no+' '+(x.party||'')).includes(q)))
+    .sort((p,r)=>(r.x.date||'').localeCompare(p.x.date||'')||(+(/-(\d+)$/.exec(r.x.no)||[])[1]||0)-(+(/-(\d+)$/.exec(p.x.no)||[])[1]||0));
+  if(!a.length)return '<div class="card empty"><p>ไม่พบใบแจ้งยอดที่ตรงกับตัวกรอง</p></div>';
+  return `<div class="card list stlist">${a.map(({x,i})=>{const sell=x.kind==='sell';
+    const bd={old:`<span class="badge b-hid">มีใบใหม่กว่า ${esc(i.newer)}</span>`,gone:'<span class="badge b-hid">บิลถูกลบแล้ว</span>',re:'<span class="badge b-reiss">⚠️ ต้องออกใหม่</span>',due:`<span class="badge ${sell?'b-recv':'b-pay'}">ค้าง ${fm(i.due)}</span>`,pend:'<span class="badge b-pend">รอราคา</span>',done:'<span class="badge b-done">✓ ชำระครบ</span>'}[i.st];
+    return `<div class="strow"><button class="it" data-act="sdoc" data-no="${esc(x.no)}"><span style="flex:1;min-width:0"><b>${sell?'👤':'🏪'} ${esc(x.party||'')}</b><span class="s">${esc(x.no)} · ${thDate(x.date)}</span><span class="stbd">${bd}<span class="stn">${(x.billIds||[]).length} บิล</span></span></span><span class="a num">${fm(x.total)}</span></button><button class="stpic" data-act="stmtpic" data-no="${esc(x.no)}" aria-label="เปิดรูป ${esc(x.no)}">🖼️<small>รูป</small></button></div>`;}).join('')}</div>`;
+}
 function openStmtFor(cat,kind,party,sel){S.stmt={cat,kind,party,sel:sel||null};S.view={screen:'stmt',cat,tab:'list'};}
 function stmtParties(kind){
   const m={};S.bills.filter(b=>b.cat===S.stmt.cat&&b.type===kind).forEach(b=>{const name=b.party||'ไม่ระบุชื่อ',k=normName(name);if(!m[k])m[k]={key:k,name,due:0,n:0};m[k].due+=dueOf(b);m[k].n++;});
@@ -1528,6 +1569,7 @@ function stmtV(){
   const st=S.stmt,kind=st.kind;
   let h=hdr('📄 ใบแจ้งยอด',esc(catName(st.cat)),'stmtback')+'<main class="pad">';
   h+=`<div class="seg">${[['sell','ลูกค้า (บิลขาย)'],['buy','ร้าน (บิลซื้อ)']].map(([k,l])=>`<button class="${kind===k?'on':''}" data-act="stmtkind" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if(S.stmts.length)h+=`<button class="btn ghost stmtbtn" data-act="gostmts">📄 ดูใบแจ้งยอดที่ออกแล้วทั้งหมด (${S.stmts.length})</button>`;
   const ps=stmtParties(kind);
   if(!ps.length)return h+`<div class="card empty"><p>ยังไม่มีบิล${kind==='sell'?'ขาย':'ซื้อ'}</p></div></main>`;
   h+=`<section class="card"><label class="f" style="margin:0">${kind==='sell'?'เลือกลูกค้า':'เลือกร้าน'}<select data-st="party"><option value="">— เลือก —</option>${ps.map(p=>`<option value="${esc(p.key)}"${p.key===st.party?' selected':''}>${esc(p.name)}${p.due>0?` (ค้าง ${fm(p.due)})`:''}</option>`).join('')}</select></label></section>`;
@@ -1536,7 +1578,7 @@ function stmtV(){
   if(!st.sel){st.sel={};bs.forEach(b=>{if(dueOf(b)>0||reissueWhy(b))st.sel[b.id]=true;});}
   const chosen=bs.filter(b=>st.sel[b.id]);
   h+=`<section class="card list"><h2>เลือกบิล (${chosen.length}/${bs.length})</h2><p class="note" style="margin-top:-4px">ติ๊กบิลที่ยังค้างและบิลที่ต้องออกใหม่ให้อัตโนมัติ แตะเพื่อเพิ่มหรือเอาออก</p>${bs.map(b=>{const on=!!st.sel[b.id],due=dueOf(b);const names=(b.rows||[]).map(r=>r.name).filter(Boolean);return `<button class="it stmtit${on?' on':''}" data-act="stmttog" data-id="${esc(b.id)}"><span class="ck" aria-hidden="true">${on?'☑':'☐'}</span><span style="flex:1;min-width:0"><b>${thDate(b.dateTo)}</b>${ageBadge(b)}${stmtBadge(b,false)}<span class="s">${esc(names.slice(0,3).join(', ')+(names.length>3?' …':''))}</span></span><span class="a num">${fm(totalOf(b))}${due>0?`<small style="color:var(--payc)">ค้าง ${fm(due)}</small>`:'<small class="s">ชำระครบ</small>'}</span></button>`;}).join('')}</section>`;
-  if(chosen.length){const pl=stmtPlan();h+=`<section class="card"><h2>ตัวอย่างใบแจ้งยอด</h2>${pl.reuse?`<p class="banner stmtreuse">ℹ️ บิลชุดนี้เคยออกใบแจ้งยอดแล้ว จะใช้เลขเดิม <b>${esc(pl.no)}</b></p>`:`<p class="note" style="margin-top:-4px">กดบันทึกแล้วจะออกเลขที่ <b>${esc(pl.no)}</b> และบิลที่เลือกจะติดเลขนี้</p>`}<img id="stmtimg" class="stmtimg" alt="ตัวอย่างใบแจ้งยอด"><p class="note" id="stmtst">กำลังสร้างตัวอย่าง…</p><button class="btn" data-act="stmtsave">💾 บันทึกเป็นรูป</button></section>`;}
+  if(chosen.length){const pl=stmtPlan();h+=`<section class="card"><h2>ตัวอย่างใบแจ้งยอด</h2>${pl.reuse?`<p class="banner stmtreuse">ℹ️ บิลชุดนี้เคยออกใบแจ้งยอดแล้ว จะใช้เลขเดิม <b>${esc(pl.no)}</b></p>`:`<p class="note" style="margin-top:-4px">กดบันทึกแล้วจะออกเลขที่ <b>${esc(pl.no)}</b> และบิลที่เลือกจะติดเลขนี้</p>`}<div class="chips" style="margin:0 0 10px"><button class="chip ${S.stmtNote!==false?'on':''}" data-act="stmtnote" aria-pressed="${S.stmtNote!==false}">${S.stmtNote!==false?'☑':'☐'} แสดงหมายเหตุในรูป</button></div><img id="stmtimg" class="stmtimg" alt="ตัวอย่างใบแจ้งยอด"><p class="note" id="stmtst">กำลังสร้างตัวอย่าง…</p><button class="btn" data-act="stmtsave">💾 บันทึกเป็นรูป</button></section>`;}
   else h+=`<p class="note">เลือกอย่างน้อย 1 บิลเพื่อสร้างใบแจ้งยอด</p>`;
   const hist=S.stmts.filter(x=>x.cat===st.cat&&x.kind===kind&&x.partyKey===st.party).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
   if(hist.length)h+=`<section class="card list"><h2>ใบแจ้งยอดที่ออกแล้ว (${hist.length})</h2>${hist.map(x=>{const bs2=sdocBills(x),d=bs2.reduce((a,b)=>a+dueOf(b),0);return `<button class="it" data-act="sdoc" data-no="${esc(x.no)}"><span style="flex:1;min-width:0"><b>📄 ${esc(x.no)}${d>0?`<span class="badge ${kind==='sell'?'b-recv':'b-pay'}">ค้าง ${fm(d)}</span>`:'<span class="badge b-done">ชำระครบ</span>'}</b><span class="s">${thDate(x.date)} · ${(x.billIds||[]).length} บิล</span></span><span class="a num">${fm(x.total)}</span></button>`;}).join('')}</section>`;
@@ -1555,15 +1597,15 @@ function docBg(ctx,W,H,top){
   ctx.restore();
 }
 function rrect(ctx,x,y,w,h,r){const [a,b,c,d]=r;ctx.beginPath();ctx.moveTo(x+a,y);ctx.arcTo(x+w,y,x+w,y+h,b);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,d);ctx.arcTo(x,y,x+w,y,a);ctx.closePath();}
-async function buildStatementCanvas(){
-  const st=S.stmt,kind=st.kind;
-  const bills=stmtBills().filter(b=>st.sel[b.id]).sort((a,b)=>(a.dateTo||'').localeCompare(b.dateTo||''));
+async function buildStatementCanvas(doc){
+  const st=doc||S.stmt,kind=st.kind,notes=S.stmtNote!==false;
+  const bills=(doc?sdocBills(doc):stmtBills().filter(b=>st.sel[b.id])).sort((a,b)=>(a.dateTo||'').localeCompare(b.dateTo||''));
   try{await Promise.all([document.fonts.load('600 30px "IBM Plex Sans Thai"'),document.fonts.load('400 26px "IBM Plex Sans Thai"')]);}catch(e){}
   const logo=await loadLogo(logoSrc());
   const W=1080,P=56,FF='"IBM Plex Sans Thai","Noto Sans Thai","Leelawadee UI",sans-serif',F=(w,sz)=>`${w} ${sz}px ${FF}`;
   const NAVY='#0B2545',GOLD='#D4A017',INK='#0D1B2E',MUTE='#4A586C',LINE='#C9D3E0',SOFT='#EEF2F7',RED='#C62828',GREEN='#137A3B',PURPLE='#7A2BC9';
   const name=bills[0]?(bills[0].party||'ไม่ระบุชื่อ'):'';
-  const plan=stmtPlan(),stNo=plan.no;S.stmtCanvasNo=stNo;
+  const stNo=doc?doc.no:stmtPlan().no;if(!doc)S.stmtCanvasNo=stNo;const iss=(stmtByNo(stNo)||{}).date||today();
   let tot=0,paid=0,pendN=0;bills.forEach(b=>{tot+=totalOf(b);paid+=paidAmt(b);pendN+=pendRows(b);});const due=tot-paid;
   const draw=(ctx,go)=>{
     const T=(txt,x,y,font,color,align='left')=>{ctx.font=font;if(go){ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(txt,x,y);}};
@@ -1576,7 +1618,7 @@ async function buildStatementCanvas(){
     T(kind==='sell'?'ใบแจ้งยอด':'สรุปยอดค้างจ่าย',W-P,94,F(600,52),'#FFFFFF','right');
     T(kind==='sell'?'Statement':'Payables',W-P,130,F(400,24),'#C9D6EA','right');
     T('เลขที่ '+stNo,W-P,176,F(600,30),'#F3C64A','right');
-    T('ออกเมื่อ '+thDate(today()),W-P,214,F(400,24),'#FFFFFF','right');
+    T('ออกเมื่อ '+thDate(iss)+(iss!==today()?' · ยอด ณ '+thDate(today()):''),W-P,214,F(400,24),'#FFFFFF','right');
     let y=320;
     T(kind==='sell'?'ลูกค้า':'ร้าน',P,y,F(400,26),MUTE);T(`${bills.length} บิล`,W-P,y,F(400,26),MUTE,'right');
     y+=52;T(name,P,y,F(600,44),INK);y+=34;R(P,y,W-2*P,2,LINE);y+=30;
@@ -1595,10 +1637,10 @@ async function buildStatementCanvas(){
         if(!pend)T(fp(unitPrice(r)),xPr,y+34,F(400,26),MUTE,'right');
         T(pend?'รอราคา':fm(num(r.amt)),amtX-16,y+34,F(pend?600:400,26),pend?PURPLE:INK,'right');
         y+=Math.max(1,Math.min(3,lines.length))*36;
-        if(r.note){ctx.font=F(400,22);const nl=wrapText(ctx,'↳ '+r.note,xQty-P-60).slice(0,3);nl.forEach((ln,i)=>T(ln,P+44,y+24+i*30,F(400,22),MUTE));y+=nl.length*30+4;}
+        if(notes&&r.note){ctx.font=F(400,22);const nl=wrapText(ctx,'↳ '+r.note,xQty-P-60).slice(0,3);nl.forEach((ln,i)=>T(ln,P+44,y+24+i*30,F(400,22),MUTE));y+=nl.length*30+4;}
         y+=10;
       });
-      if(b.note){ctx.font=F(400,22);T('หมายเหตุ: '+b.note,P+28,y+26,F(400,22),MUTE);y+=36;}
+      if(notes&&b.note){ctx.font=F(400,22);T('หมายเหตุ: '+b.note,P+28,y+26,F(400,22),MUTE);y+=36;}
       if(bp>0&&bd>0){T(`ชำระแล้ว ${fm(bp)}`,amtX-16,y+28,F(400,24),GREEN,'right');y+=36;T(`คงค้างบิลนี้ ${fm(bd)}`,amtX-16,y+28,F(600,24),RED,'right');y+=36;}
       else if(bd<=0&&bt>0){T('ชำระครบแล้ว',amtX-16,y+28,F(400,24),GREEN,'right');y+=36;}
       y+=14;R(P,y,W-2*P,1,LINE);y+=24;
@@ -1689,7 +1731,7 @@ function pchipScroll(){setTimeout(()=>{const w=document.getElementById('pchips')
 /* ---------- search ---------- */
 function searchV(){
   const chips=[['all','ทั้งหมด'],['inc','รายรับ'],['exp','รายจ่าย'],['credit','ค้างชำระ'],['pend','รอราคา']];
-  return hdr('🔍 ค้นหาบิล')+`<main class="pad"><input type="search" id="srch" data-srch="1" class="srch" placeholder="ชื่อสินค้า ลูกค้า ร้าน หมายเหตุ หรือยอดเงิน" value="${esc(S.q||'')}" enterkeyhint="search"><div class="chips" style="margin-top:10px">${chips.map(([k,l])=>`<button class="chip ${S.qf===k?'on':''}" data-act="qf" data-v="${k}">${l}</button>`).join('')}</div><div class="chips">${[['','ทุกหมวด']].concat(allCats().map(c=>[c.id,c.icon+' '+c.name])).map(([k,l])=>`<button class="chip ${k?'k-'+catColor(k):''} ${S.qc===k?'on':''}" data-act="qc" data-v="${esc(k)}">${esc(l)}</button>`).join('')}</div><div id="sres">${searchRes()}</div></main>`;
+  return hdr('🔍 ค้นหาบิล')+`<main class="pad"><input type="search" id="srch" data-srch="1" class="srch" placeholder="สินค้า ลูกค้า ร้าน เลขใบแจ้งยอด หรือยอดเงิน" value="${esc(S.q||'')}" enterkeyhint="search"><div class="chips" style="margin-top:10px">${chips.map(([k,l])=>`<button class="chip ${S.qf===k?'on':''}" data-act="qf" data-v="${k}">${l}</button>`).join('')}</div><div class="chips">${[['','ทุกหมวด']].concat(allCats().map(c=>[c.id,c.icon+' '+c.name])).map(([k,l])=>`<button class="chip ${k?'k-'+catColor(k):''} ${S.qc===k?'on':''}" data-act="qc" data-v="${esc(k)}">${esc(l)}</button>`).join('')}</div><div id="sres">${searchRes()}</div></main>`;
 }
 function searchRes(){
   const raw=String(S.q||'').trim(),q=normName(raw),n=num(raw);
@@ -1702,7 +1744,7 @@ function searchRes(){
     if(S.qf==='credit'&&!(dueOf(b)>0))return false;
     if(S.qf==='pend'&&!pendRows(b))return false;
     if(!q)return true;
-    const hay=normName([b.party,b.note,b.plotName,catName(b.cat),typeLabel(b.cat,b.type),...(b.rows||[]).map(r=>r.name),...(b.rows||[]).map(r=>r.note)].join(' '));
+    const hay=normName([b.party,b.note,b.plotName,catName(b.cat),typeLabel(b.cat,b.type),...stmtsOfBill(b.id).map(x=>x.no),...(b.rows||[]).map(r=>r.name),...(b.rows||[]).map(r=>r.note)].join(' '));
     if(hay.includes(q))return true;
     if(n>0&&/^[\d.,\s]+$/.test(raw)){if(Math.abs(totalOf(b)-n)<0.5)return true;if((b.rows||[]).some(r=>Math.abs(num(r.amt)-n)<0.5||Math.abs(num(r.price)-n)<0.005))return true;}
     return false;
@@ -2452,6 +2494,13 @@ const ACT={
   sdocback(){const r=S.sdocRet;S.sp=null;S.delArm=null;S.sdocRet=null;if(r&&r.view&&r.view.screen!=='sdoc'){S.view=r.view;if(r.stmt)S.stmt=r.stmt;}else{const x=stmtByNo(S.view.no);S.view=x?{screen:'cat',cat:x.cat,tab:'list'}:{screen:'home'};}},
   sdocimg(t){const x=stmtByNo(t.dataset.no);if(!x)return false;const sel={};(x.billIds||[]).forEach(id=>{if(S.bills.some(b=>b.id===id))sel[id]=true;});openStmtFor(x.cat,x.kind,x.partyKey,sel);S.sp=null;},
   reissue(t){const x=stmtByNo(t.dataset.no);if(!x)return false;openStmtFor(x.cat,x.kind,x.partyKey,null);S.sp=null;},
+  gostmts(){S.stsRet=S.view.screen==='stmt'?{view:{...S.view},stmt:{...S.stmt}}:null;S.tf='all';S.tq='';S.sp=null;S.view={screen:'stmts'};},
+  stmtsback(){const r=S.stsRet;S.stsRet=null;if(r){S.view=r.view;S.stmt=r.stmt;}else S.view={screen:'home'};},
+  stmtf(t){S.tf=t.dataset.v;},
+  stmtnote(){S.stmtNote=S.stmtNote===false;},
+  stmtpic(t){const x=stmtByNo(t.dataset.no);if(!x)return false;const i=stmtInfo(x);
+    if(i.changed||!i.bs.length){toast(i.bs.length?'บิลในใบนี้ถูกแก้หลังออกใบ ตรวจก่อนส่งรูป':'บิลในใบนี้ถูกลบแล้ว');return ACT.sdoc(t);}
+    toast('กำลังสร้างรูป…');buildStatementCanvas(x).then(c=>c.toBlob(b=>{if(b)saveBlob(b,'statement-'+x.no+'.png');},'image/png')).catch(()=>toast('สร้างรูปไม่สำเร็จ ลองใหม่'));return false;},
   goreiss(t){const b=S.bills.find(y=>y.id===t.dataset.id);if(!b)return false;openStmtFor(b.cat,b.type,pKey(b),null);},
   sdocdel(){const x=stmtByNo(S.view.no);if(!x)return false;if(S.delArm!=='st'+x.no){S.delArm='st'+x.no;return;}S.delArm=null;delStmt(x.id).then(()=>{S.stmts=S.stmts.filter(y=>y.id!==x.id);toast('ยกเลิกเลขที่ '+x.no+' แล้ว');ACT.sdocback();render();}).catch(()=>toast('ยกเลิกไม่สำเร็จ'));return false;},
   spopen(){const x=stmtByNo(S.view.no);if(!x)return false;const due=sdocBills(x).reduce((a,b)=>a+dueOf(b),0);S.sp={amt:String(r2(due)),date:today(),alloc:{}};spAuto(x);},
@@ -2520,7 +2569,7 @@ document.addEventListener('click',e=>{
   const stop=e.target.closest('[data-stop]');if(stop&&t.contains(stop))return;
   const fn=ACT[t.dataset.act];if(!fn)return;
   e.preventDefault();
-  const scrollTop=['sdoc','sdocback','sdocimg','reissue','goreiss','gostock','open','home','settings','overview','tab','pmode','pstep','gocredit','search','goret','stmt','stmtback'].includes(t.dataset.act);
+  const scrollTop=['sdoc','sdocback','sdocimg','reissue','goreiss','gostock','open','home','settings','overview','tab','pmode','pstep','gocredit','search','goret','stmt','stmtback','gostmts','stmtsback','stmtpic'].includes(t.dataset.act)&&!(t.dataset.act==='stmtpic'&&S.view.screen==='stmts');
   if(fn(t,e)!==false)render();
   if(scrollTop)window.scrollTo(0,0);
 });
@@ -2533,9 +2582,10 @@ function onInput(e){
   if(t.dataset.brand){S.bnDraft=t.value;S.bnDirty=true;return;}
   if(t.dataset.sp&&S.sp){S.sp[t.dataset.sp]=t.value;if(t.dataset.sp==='amt'){const x=stmtByNo(S.view.no);if(x){spAuto(x);spRefresh(x);}}return;}
   if(t.dataset.spa&&S.sp){S.sp.alloc[t.dataset.spa]=t.value;const x=stmtByNo(S.view.no);if(x)spRefresh(x,t);return;}
-  if(t.dataset.sq){S.sq=t.value;const w=document.getElementById('stkwrap');if(w)w.innerHTML=stockList();return;}
+  if(t.dataset.sq){if(e.type==='change')return;S.sq=t.value;const w=document.getElementById('stkwrap');if(w)w.innerHTML=stockList();return;}
   if(t.dataset.sk&&S.sedit){S.sedit[t.dataset.sk]=t.value;if(['qty','price','amt'].includes(t.dataset.sk))stkSync(t.dataset.sk);const er=document.getElementById('skerr');if(er)er.textContent='';return;}
-  if(t.dataset.srch){S.q=t.value;const el=document.getElementById('sres');if(el)el.innerHTML=searchRes();return;}
+  if(t.dataset.stq){if(e.type==='change')return;S.tq=t.value;const w=document.getElementById('stres');if(w)w.innerHTML=stmtsRes();return;}
+  if(t.dataset.srch){if(e.type==='change')return;S.q=t.value;const el=document.getElementById('sres');if(el)el.innerHTML=searchRes();return;}
   if(t.dataset.pr){if(e.type==='change'&&t.value){S.period[t.dataset.pr]=t.value;if(S.period.from>S.period.to){const a=S.period.from;S.period.from=S.period.to;S.period.to=a;}S.pick={};render();}return;}
   if(t.dataset.lp){if(e.type==='change'){const cat=S.view.cat,o=(S.listPF&&S.listPF.cat===cat)?S.listPF:{cat,p:'',due:false};S.listPF={...o,p:t.value};render();}return;}
   if(t.dataset.st==='party'){if(e.type==='change'){S.stmt.party=t.value;S.stmt.sel=null;render();}return;}
